@@ -125,7 +125,7 @@ The crawl is a sample, not a site-wide crawler. It parses HTML with regex, so it
 ```
 .claude-plugin/     marketplace manifest
 plugin/             directory-safe plugin: manifest, icon, skills copy, README, LICENSE
-skills/             15 skills source, each with SKILL.md and optional references/
+skills/             15 self-contained skills, one SKILL.md each
 scripts/            crawl, page audit, link graph, JSON-LD and repo checks
 evals/triggers.json routing test cases
 tests/              script tests (node --test)

@@ -138,6 +138,6 @@ A feed that disagrees with the page gets disapproved and erodes trust in the Mer
 ## Files
 
 - `scripts/crawl.mjs`, to sample the URL space.
-- `skills/seo-schema/references/types.md`, for Product and Offer.
+- `skills/seo-schema/SKILL.md`, for Product and Offer (appendix).
 
 Last reviewed: 2026-11.

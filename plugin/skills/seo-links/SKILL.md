@@ -70,6 +70,7 @@ Ranked by durability:
 5. **Expert contributions.** Quotes, panels, podcasts, conference talks with a page to link to.
 6. **Unlinked mentions.** Find mentions of the brand without a link and ask, politely, once.
 7. **Customer and partner pages.** Case studies, integrations, "built with" pages.
+8. **Communities.** Answer real questions in Reddit, forums, and Slack groups. Link only when it solves the problem; drive-by links get removed and damage the brand.
 
 Each of these needs a page worth linking to. If the target page is thin, fix it first.
 

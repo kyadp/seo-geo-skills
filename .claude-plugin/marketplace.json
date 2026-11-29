@@ -9,7 +9,7 @@
       "name": "seo-geo-skills",
       "source": "./plugin",
       "description": "Fifteen job-shaped SEO and GEO skills for Claude Code, OpenCode and Codex.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

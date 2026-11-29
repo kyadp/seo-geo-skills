@@ -54,7 +54,34 @@ Classify the important URLs. Use the sitemap and navigation, not a full crawl.
 
 Flag money pages that are missing, orphaned, thin, or competing with each other. That list usually beats any generic audit.
 
-## Step 4: pick three themes
+## Step 4: build the keyword and topic map
+
+Keywords are not a list. They are a map of pages. Build it before you pick themes.
+
+Seed sources:
+
+- Search Console queries, 16 months, brand and non-brand.
+- Site search and support tickets.
+- Sales calls, reviews, and the words customers use.
+- Competitor headings and comparison pages.
+- Autocomplete, People also ask, Reddit and forum threads.
+- The prompts you would test in AI search.
+
+Cluster by intent, not by string similarity. One cluster gets one primary query and one page.
+
+| Cluster | Primary query | Intent | Page | Current position | Demand | Value | Action |
+|---|---|---|---|---|---|---|---|
+
+Rules:
+
+- One primary query per URL. If two pages target it, fix the cannibalization before adding pages.
+- The page type must match the SERP. A guide cannot win a transactional query.
+- Demand is a number with a source, or `unknown`. Never invent search volume.
+- Value is the distance from the cluster to a money page, not raw traffic.
+- Action is one of: keep, improve, create, merge, ignore.
+- Save the map as `seo/keywords.csv` or a table in `seo/context.md`.
+
+## Step 5: pick three themes
 
 A theme is a group of queries and pages with a shared job. Score each one:
 
@@ -65,7 +92,7 @@ A theme is a group of queries and pages with a shared job. Score each one:
 
 Pick three. Write one sentence each on why. Everything else waits.
 
-## Step 5: write the file
+## Step 6: write the file
 
 Create `seo/context.md`:
 
@@ -116,6 +143,10 @@ Stack and CMS. Who ships changes. Approval steps. Brand rules. Legal limits.
 | Indexed pages | | | |
 | Referring domains | | | |
 
+## Keyword map
+| Cluster | Primary query | Intent | Page | Action |
+|---|---|---|---|---|
+
 ## Themes
 1. Theme. Why now. Target pages.
 2. Theme. Why now. Target pages.
@@ -129,7 +160,7 @@ Example: more sessions from queries that never buy.
 Question. Who can answer it. What it blocks.
 ```
 
-## Step 6: confirm facts, not taste
+## Step 7: confirm facts, not taste
 
 Show the file. Ask for corrections on numbers, access, and business model. Do not ask the user to approve wording or structure. This is a fact sheet, not a proposal.
 
