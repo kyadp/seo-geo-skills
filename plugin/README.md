@@ -15,3 +15,5 @@ Repository, full documentation and the developer scripts:
 https://github.com/kyadp/seo-geo-skills
 
 MIT licensed. Source credits are in the repository's `CREDITS.md`.
+
+Privacy policy: https://github.com/kyadp/seo-geo-skills/blob/main/plugin/PRIVACY.md
