@@ -1,6 +1,6 @@
 ---
 name: seo-competitors
-description: Use when comparing against competitors: SERP gaps, content gaps, comparison and alternatives pages, or why a competitor outranks you.
+description: "Use when comparing against competitors: SERP gaps, content gaps, comparison and alternatives pages, or why a competitor outranks you."
 ---
 
 # Competitor analysis

@@ -1,6 +1,6 @@
 ---
 name: seo-onpage
-description: Use when improving one page or template: title, meta description, headings, content structure, internal links, images or click-through rate.
+description: "Use when improving one page or template: title, meta description, headings, content structure, internal links, images or click-through rate."
 ---
 
 # On-page SEO

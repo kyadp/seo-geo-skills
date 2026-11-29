@@ -1,6 +1,6 @@
 ---
 name: seo-migration
-description: Use before, during or after a domain, subdomain, URL or CMS migration, or when rankings dropped after a site move.
+description: "Use before, during or after a domain, subdomain, URL or CMS migration, or when rankings dropped after a site move."
 ---
 
 # Site migration

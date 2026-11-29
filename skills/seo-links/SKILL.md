@@ -1,6 +1,6 @@
 ---
 name: seo-links
-description: Use when analyzing a backlink profile, judging toxic links, deciding on disavow, or planning link acquisition and outreach.
+description: "Use when analyzing a backlink profile, judging toxic links, deciding on disavow, or planning link acquisition and outreach."
 ---
 
 # Links

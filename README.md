@@ -133,7 +133,7 @@ docs/sources.md     primary documentation and review dates
 A new skill needs:
 
 1. A folder in `skills/` with a `SKILL.md`.
-2. A description that starts with "Use when", "Use for", "Use before", "Use after" or "Use during".
+2. A description that starts with "Use when", "Use for", "Use before", "Use after" or "Use during", wrapped in double quotes so YAML accepts colons.
 3. Five prompts that should load it and two that should not, in `evals/triggers.json`.
 4. Every referenced file present.
 5. `node scripts/validate-skills.mjs` passing.

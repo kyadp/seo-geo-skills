@@ -1,6 +1,6 @@
 ---
 name: seo-ai-search
-description: Use when the goal is visibility in AI answers and citations (AI Overviews, ChatGPT, Perplexity, Copilot, Gemini), or when auditing AI crawler access, llms.txt or citation share.
+description: "Use when the goal is visibility in AI answers and citations (AI Overviews, ChatGPT, Perplexity, Copilot, Gemini), or when auditing AI crawler access, llms.txt or citation share."
 ---
 
 # AI search visibility (GEO)

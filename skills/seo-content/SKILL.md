@@ -1,6 +1,6 @@
 ---
 name: seo-content
-description: Use when planning, briefing, drafting, refreshing or editing SEO content, or when pages are thin, cannibalising each other, or need first-hand proof.
+description: "Use when planning, briefing, drafting, refreshing or editing SEO content, or when pages are thin, cannibalising each other, or need first-hand proof."
 ---
 
 # SEO content

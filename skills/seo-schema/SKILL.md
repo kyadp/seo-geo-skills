@@ -1,6 +1,6 @@
 ---
 name: seo-schema
-description: Use when adding or fixing structured data, choosing schema types, or debugging rich results and JSON-LD errors.
+description: "Use when adding or fixing structured data, choosing schema types, or debugging rich results and JSON-LD errors."
 ---
 
 # Structured data

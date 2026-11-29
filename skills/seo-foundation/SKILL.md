@@ -1,6 +1,6 @@
 ---
 name: seo-foundation
-description: Use when starting SEO work on a site, when seo/context.md is missing or stale, or when a task needs the business model, audience, money pages, markets or constraints before analysis.
+description: "Use when starting SEO work on a site, when seo/context.md is missing or stale, or when a task needs the business model, audience, money pages, markets or constraints before analysis."
 ---
 
 # SEO foundation

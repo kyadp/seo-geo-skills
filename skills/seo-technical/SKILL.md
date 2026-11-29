@@ -1,6 +1,6 @@
 ---
 name: seo-technical
-description: Use when pages are not indexed, Googlebot sees different content, canonical or robots rules are in doubt, Core Web Vitals fail, or a site needs a crawl and index health check.
+description: "Use when pages are not indexed, Googlebot sees different content, canonical or robots rules are in doubt, Core Web Vitals fail, or a site needs a crawl and index health check."
 ---
 
 # Technical SEO

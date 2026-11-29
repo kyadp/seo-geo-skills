@@ -1,6 +1,6 @@
 ---
 name: seo-programmatic
-description: Use when planning or debugging pages generated from templates and data, or when a large page set risks thin content and index bloat.
+description: "Use when planning or debugging pages generated from templates and data, or when a large page set risks thin content and index bloat."
 ---
 
 # Programmatic SEO

@@ -1,6 +1,6 @@
 ---
 name: seo-audit
-description: Use when the request is a site-wide SEO audit, a traffic-drop diagnosis, or a "where do we start" question that spans technical, content, links and AI visibility.
+description: "Use when the request is a site-wide SEO audit, a traffic-drop diagnosis, or a \"where do we start\" question that spans technical, content, links and AI visibility."
 ---
 
 # SEO audit

@@ -1,6 +1,6 @@
 ---
 name: seo-local
-description: Use for local SEO: Google Business Profile, service areas, NAP consistency, citations, reviews, or local landing pages.
+description: "Use for local SEO: Google Business Profile, service areas, NAP consistency, citations, reviews, or local landing pages."
 ---
 
 # Local SEO

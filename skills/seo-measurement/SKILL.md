@@ -1,6 +1,6 @@
 ---
 name: seo-measurement
-description: Use when setting up or reading Search Console, Bing Webmaster Tools, GA4 or PostHog, defining SEO KPIs, verifying tracking, or building a reporting cadence.
+description: "Use when setting up or reading Search Console, Bing Webmaster Tools, GA4 or PostHog, defining SEO KPIs, verifying tracking, or building a reporting cadence."
 ---
 
 # SEO measurement

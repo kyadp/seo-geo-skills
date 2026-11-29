@@ -1,6 +1,6 @@
 ---
 name: seo-international
-description: Use for multi-language or multi-region sites: hreflang, URL structure, localization quality, or geo-targeting.
+description: "Use for multi-language or multi-region sites: hreflang, URL structure, localization quality, or geo-targeting."
 ---
 
 # International SEO

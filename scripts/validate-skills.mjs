@@ -73,6 +73,12 @@ for (const name of dirs) {
     continue;
   }
 
+  // Unquoted values with ": " break real YAML parsers, including the skills CLI.
+  const rawDescription = text.match(/^description:[ \t]*(.*)$/m)?.[1]?.trim() || '';
+  if (rawDescription && !/^".*"$/.test(rawDescription)) {
+    fail(name, 'description must be double-quoted to keep YAML valid');
+  }
+
   const { data, body } = fm;
   checked++;
 
