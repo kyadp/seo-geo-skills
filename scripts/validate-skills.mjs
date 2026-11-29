@@ -4,6 +4,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -130,7 +131,15 @@ for (const extra of Object.keys(evals)) {
   if (!dirs.includes(extra)) warn(extra, 'eval entry has no skill folder');
 }
 
-for (const manifest of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) {
+try {
+  execFileSync(process.execPath, [path.join(root, 'scripts', 'sync-plugin.mjs'), '--check'], {
+    stdio: 'pipe',
+  });
+} catch {
+  fail('plugin/skills', 'out of sync with skills/; run node scripts/sync-plugin.mjs');
+}
+
+for (const manifest of ['plugin/.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) {
   const file = path.join(root, manifest);
   if (!fs.existsSync(file)) {
     fail(manifest, 'missing');

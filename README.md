@@ -47,6 +47,8 @@ claude plugin install seo-geo-skills@seo-geo-skills
 
 Inside Claude Code, the same two commands work as `/plugin marketplace add kyadp/seo-geo-skills` and `/plugin install seo-geo-skills@seo-geo-skills`.
 
+The plugin itself lives in `plugin/`. The marketplace manifest at the repo root points there, so the commands above work unchanged. Submit `plugin/` to the Claude plugin directory.
+
 ### OpenCode
 
 ```bash
@@ -68,7 +70,7 @@ On Windows, the target is `%USERPROFILE%\.config\opencode\skills`.
 
 ### Manual
 
-Copy any folder from `skills/` into your agent's skill directory. Keep the folder name and the `name` field in `SKILL.md` identical.
+Copy any folder from `skills/` into your agent's skill directory. `plugin/skills/` is the byte-identical directory-safe copy used for Claude plugin submission. Keep the folder name and the `name` field in `SKILL.md` identical.
 
 ## How a run works
 
@@ -121,8 +123,9 @@ The crawl is a sample, not a site-wide crawler. It parses HTML with regex, so it
 ## Repo layout
 
 ```
-.claude-plugin/     plugin and marketplace manifests
-skills/             15 skills, each with SKILL.md and optional references/
+.claude-plugin/     marketplace manifest
+plugin/             directory-safe plugin: manifest, icon, skills copy, README, LICENSE
+skills/             15 skills source, each with SKILL.md and optional references/
 scripts/            crawl, page audit, link graph, JSON-LD and repo checks
 evals/triggers.json routing test cases
 tests/              script tests (node --test)
@@ -138,9 +141,10 @@ A new skill needs:
 2. A description that starts with "Use when", "Use for", "Use before", "Use after" or "Use during", wrapped in double quotes so YAML accepts colons.
 3. Five prompts that should load it and two that should not, in `evals/triggers.json`.
 4. Every referenced file present.
-5. `node scripts/validate-skills.mjs` and `node --test` passing.
+5. `node scripts/sync-plugin.mjs` to refresh `plugin/skills/`.
+6. `node scripts/validate-skills.mjs` and `node --test` passing.
 
-There is no CI. Run both before you push; that is the contract.
+There is no CI. Run all three before you push; that is the contract.
 
 ## License
 
