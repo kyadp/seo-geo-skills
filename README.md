@@ -125,6 +125,7 @@ The crawl is a sample, not a site-wide crawler. It parses HTML with regex, so it
 skills/             15 skills, each with SKILL.md and optional references/
 scripts/            crawl, page audit, link graph, JSON-LD and repo checks
 evals/triggers.json routing test cases
+tests/              parser tests (node --test)
 docs/sources.md     primary documentation and review dates
 ```
 
@@ -136,9 +137,9 @@ A new skill needs:
 2. A description that starts with "Use when", "Use for", "Use before", "Use after" or "Use during", wrapped in double quotes so YAML accepts colons.
 3. Five prompts that should load it and two that should not, in `evals/triggers.json`.
 4. Every referenced file present.
-5. `node scripts/validate-skills.mjs` passing.
+5. `node scripts/validate-skills.mjs` and `node --test` passing.
 
-There is no CI. Run the validator before you push; that is the contract.
+There is no CI. Run both before you push; that is the contract.
 
 ## License
 

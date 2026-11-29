@@ -45,7 +45,7 @@ Do not chase 200 citations. Fix the ten that customers and maps actually use.
 - Ask everyone. Gating for positive reviews violates Google's policy.
 - Reply to every review. Short, specific, no arguing.
 - Never buy reviews, trade discounts for reviews, or review your own business.
-- Reviews about a specific service belong on the location page too, marked up only with real, visible reviews.
+- Reviews about a specific service belong on the location page too. Do not mark them up as review snippets; Google treats self-hosted reviews of your own business as self-serving.
 
 Review velocity matters more than a perfect score. A steady flow of recent reviews beats a 5.0 average from 2019.
 

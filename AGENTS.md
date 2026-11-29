@@ -11,6 +11,7 @@ This repository is a skill library. It is not an app and has no build step.
 ## Checks
 
 - `node scripts/validate-skills.mjs` must pass.
+- `node --test` must pass.
 - Every referenced file must exist.
 - A new skill needs five should-trigger and two should-not-trigger prompts in `evals/triggers.json`.
 - A volatile claim gets a review date and a source in `docs/sources.md`.
