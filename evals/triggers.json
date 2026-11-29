@@ -1,0 +1,197 @@
+{
+  "seo-foundation": {
+    "should_trigger": [
+      "We're starting SEO for our B2B SaaS and I don't know where to begin.",
+      "Before you audit anything, here is our site and pricing page. What context do you need from us?",
+      "Our seo/context.md is six months old and the pricing changed. Update it.",
+      "Which pages actually make us money? I have a sitemap and analytics access.",
+      "Set up the business context for a local plumbing company with three branches."
+    ],
+    "should_not_trigger": [
+      "Our organic traffic dropped 30% last week. Find out why.",
+      "Rewrite the title tag on this one page."
+    ]
+  },
+  "seo-audit": {
+    "should_trigger": [
+      "Run a full SEO audit of example.com and tell me what to fix first.",
+      "Traffic is down 40% since the last update. Where do we start?",
+      "I need a 90-day SEO plan for this site with priorities.",
+      "Audit our site across technical, content and links, then give me a ranked list.",
+      "We're entering a new market. Do a baseline audit of the current site."
+    ],
+    "should_not_trigger": [
+      "Fix the canonical tag on this one product page.",
+      "Write a content brief for best CRM for startups."
+    ]
+  },
+  "seo-technical": {
+    "should_trigger": [
+      "Half our pages show as crawled but not indexed in Search Console.",
+      "Googlebot sees an empty page because the content loads with JavaScript.",
+      "Our Core Web Vitals fail on mobile and I need to know which template to fix.",
+      "Check whether our robots.txt is blocking the site after the deploy.",
+      "We have 200k URLs and Google only crawls 2k a day. Help."
+    ],
+    "should_not_trigger": [
+      "Which schema type should I use for recipes?",
+      "Rewrite this landing page headline."
+    ]
+  },
+  "seo-onpage": {
+    "should_trigger": [
+      "This page ranks 8th. Rewrite the title and meta description to get more clicks.",
+      "Review our pricing page: headings, structure, internal links.",
+      "The H1 and title do not match the query. Fix the page.",
+      "Our CTR is 1.2 percent at position 6. What should we change?",
+      "Improve the internal links from this blog post to our product pages."
+    ],
+    "should_not_trigger": [
+      "Our whole site lost 50 percent of traffic.",
+      "Choose the right JSON-LD type for events."
+    ]
+  },
+  "seo-content": {
+    "should_trigger": [
+      "Write a brief for a page targeting how to migrate from HubSpot.",
+      "This post gets no traffic after a year. Refresh or delete it?",
+      "Our two pricing blog posts compete with each other. Merge them.",
+      "Draft a comparison article that includes our first-hand testing.",
+      "The article reads like AI slop. Edit it so it sounds human."
+    ],
+    "should_not_trigger": [
+      "Fix the title tag length on this page.",
+      "Why is our sitemap missing pages?"
+    ]
+  },
+  "seo-schema": {
+    "should_trigger": [
+      "Add Product schema to these 40 product pages.",
+      "Search Console says our Article structured data has missing fields.",
+      "Should we use FAQPage or HowTo for this support page?",
+      "Validate the JSON-LD on our homepage.",
+      "Set up Organization and WebSite schema for a new site."
+    ],
+    "should_not_trigger": [
+      "Our category pages are thin. What should they say?",
+      "Set up hreflang for our German site."
+    ]
+  },
+  "seo-links": {
+    "should_trigger": [
+      "Analyze our backlink profile and tell me if we have toxic links.",
+      "Should we disavow these 400 domains a tool flagged?",
+      "We need links to our pricing page. What would actually work?",
+      "Build an outreach list for our original salary survey.",
+      "Our competitor has ten times our referring domains. How do we compete?"
+    ],
+    "should_not_trigger": [
+      "Our pages are not indexed.",
+      "Write a product description."
+    ]
+  },
+  "seo-local": {
+    "should_trigger": [
+      "Our Google Business Profile is not showing in the map pack.",
+      "We have three locations and duplicate NAP data across directories.",
+      "Should we create a page for every suburb we serve?",
+      "How do we get more reviews without violating Google's policy?",
+      "Audit our local landing pages for a dental clinic."
+    ],
+    "should_not_trigger": [
+      "Set up hreflang for our Canadian store.",
+      "Our checkout pages are indexed."
+    ]
+  },
+  "seo-ecommerce": {
+    "should_trigger": [
+      "Our Shopify collection pages are competing with each other.",
+      "Faceted URLs have exploded our index. How do we control them?",
+      "Out-of-stock products are 404ing and we are losing links.",
+      "Audit our product pages for duplicates, schema and reviews.",
+      "Should variant URLs be indexed separately?"
+    ],
+    "should_not_trigger": [
+      "Write a blog post about our category.",
+      "Fix our hreflang."
+    ]
+  },
+  "seo-international": {
+    "should_trigger": [
+      "We're launching in Germany and the UK. Subfolders or ccTLDs?",
+      "Our hreflang tags are not reciprocal and Search Console complains.",
+      "Should we auto-redirect users based on IP address?",
+      "Our translated pages get no traffic in France.",
+      "Set up hreflang for English US, English UK and x-default."
+    ],
+    "should_not_trigger": [
+      "Our product schema is missing price.",
+      "Improve the title of our homepage."
+    ]
+  },
+  "seo-programmatic": {
+    "should_trigger": [
+      "We want 5,000 city pages from a database. Will they rank?",
+      "Our programmatic pages are indexed but get no impressions.",
+      "How do we decide which filter combinations to index?",
+      "Review our template for salary for X job in Y city.",
+      "We launched 20,000 pages and traffic did not move."
+    ],
+    "should_not_trigger": [
+      "Write one landing page for our new service.",
+      "Why did our organic traffic drop?"
+    ]
+  },
+  "seo-ai-search": {
+    "should_trigger": [
+      "ChatGPT recommends our competitor. How do we get cited?",
+      "Audit whether AI crawlers can access our site.",
+      "Set up a monthly AI visibility report for 30 prompts.",
+      "Should we add an llms.txt file?",
+      "We are invisible in Google AI Overviews for our money queries."
+    ],
+    "should_not_trigger": [
+      "Fix our Core Web Vitals.",
+      "Write a comparison page."
+    ]
+  },
+  "seo-competitors": {
+    "should_trigger": [
+      "Why does this competitor outrank us for every category query?",
+      "Build a versus page for us against the market leader.",
+      "Find the content gaps between our site and these three competitors.",
+      "The SERP shows comparison pages but we have a product page.",
+      "Create a monthly competitor monitoring report."
+    ],
+    "should_not_trigger": [
+      "Audit our backlinks.",
+      "Set up GA4 conversions."
+    ]
+  },
+  "seo-measurement": {
+    "should_trigger": [
+      "Set up SEO KPIs and a monthly report for our team.",
+      "Search Console says impressions are up but clicks are down. Why?",
+      "Our organic conversions dropped and I do not trust the dashboard.",
+      "Define brand versus non-brand in GA4 and Search Console.",
+      "Build a drift alert for our top page groups."
+    ],
+    "should_not_trigger": [
+      "Fix our canonical tags.",
+      "Write a content brief."
+    ]
+  },
+  "seo-migration": {
+    "should_trigger": [
+      "We're moving from example.com to newbrand.com next month.",
+      "We changed our URL structure and traffic dropped 60 percent.",
+      "Build a redirect map for 2,000 old blog URLs.",
+      "We're replatforming from WordPress to Next.js. What is the SEO checklist?",
+      "How long do we keep 301 redirects after a domain change?"
+    ],
+    "should_not_trigger": [
+      "We need a new sitemap.",
+      "Write the copy for the new homepage."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "seo-geo-skills",
+  "description": "Fifteen job-shaped SEO and GEO skills for Claude Code, OpenCode and Codex. Audits, technical fixes, content, schema, links, local, ecommerce, international, programmatic, AI search, competitors, measurement and migrations.",
+  "version": "0.1.0",
+  "author": {
+    "name": "kyadp"
+  },
+  "homepage": "https://github.com/kyadp/seo-geo-skills",
+  "repository": "https://github.com/kyadp/seo-geo-skills",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "ai-search",
+    "technical-seo",
+    "content",
+    "schema",
+    "skills"
+  ]
+}

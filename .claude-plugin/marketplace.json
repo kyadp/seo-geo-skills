@@ -1,0 +1,15 @@
+{
+  "name": "seo-geo-skills",
+  "description": "Fifteen job-shaped SEO and GEO skills: audits, technical, content, schema, links, local, ecommerce, international, programmatic, AI search, competitors, measurement and migrations.",
+  "owner": {
+    "name": "kyadp"
+  },
+  "plugins": [
+    {
+      "name": "seo-geo-skills",
+      "source": "./",
+      "description": "Fifteen job-shaped SEO and GEO skills for Claude Code, OpenCode and Codex.",
+      "version": "0.1.0"
+    }
+  ]
+}

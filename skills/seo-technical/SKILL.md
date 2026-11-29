@@ -1,0 +1,146 @@
+---
+name: seo-technical
+description: Use when pages are not indexed, Googlebot sees different content, canonical or robots rules are in doubt, Core Web Vitals fail, or a site needs a crawl and index health check.
+---
+
+# Technical SEO
+
+Crawl, render, index, canonicalise, serve. Fix in that order. Most "SEO is broken" reports are one stage failing and the rest blamed for it.
+
+Start with evidence:
+
+```bash
+node scripts/crawl.mjs https://example.com --max 100 --out seo/crawl/example.json
+node scripts/internal-links.mjs seo/crawl/example.json
+node scripts/audit-page.mjs https://example.com/key-page
+```
+
+## Step 1: crawl and discovery
+
+- Are important URLs reachable by internal links, not only the sitemap?
+- Any orphans? `internal-links.mjs` lists pages with no inbound link.
+- Is the sitemap complete, and does it contain only 200, indexable, canonical URLs?
+- Are redirects, 404s, and parameter URLs being linked internally?
+- Does the site rely on JavaScript links that never appear in the HTML?
+
+For sites over roughly 100k URLs, server logs tell you what Google actually fetches. Compare logged URLs to the sitemap and to pages with traffic. Crawl budget problems are usually a link or parameter problem, not a hosting problem.
+
+## Step 2: rendering
+
+Compare the raw HTML with the rendered DOM. Playwright or a browser devtools "view source" both work.
+
+- Is the main content in the HTML, or injected after load?
+- Are title, canonical, and meta robots present before JavaScript runs?
+- Are internal links real `<a href>` elements?
+- Does the page block Googlebot from scripts or CSS in `robots.txt`?
+- Does content appear only after a click, scroll, or tab?
+
+Google renders pages, so JS content can be indexed. It is slower, costlier, and easier to break. If the content matters, server-render it.
+
+## Step 3: indexability
+
+Check each gate:
+
+| Gate | How to check | Common failure |
+|---|---|---|
+| Status | crawl, `curl -I` | 5xx, redirect chains, soft 404 |
+| Robots meta | HTML head | `noindex` left from staging |
+| X-Robots-Tag | response headers | set by a proxy or CDN |
+| robots.txt | `/robots.txt` | blocks the crawler, so `noindex` is never seen |
+| Canonical | HTML head or header | points to another URL by mistake |
+| Auth or paywall | fetch as anonymous | content behind login |
+| Duplicate | Search Console, crawl | parameter and variant URLs |
+
+`noindex` plus a `Disallow` is the classic dead end. The crawler is blocked, so it never reads the noindex, and the URL stays in the index as a bare link.
+
+## Step 4: canonicals and duplicates
+
+Canonical tags are hints, not directives. Google can ignore a canonical that contradicts the page.
+
+Decide the preferred URL for every template and enforce it:
+
+- One host: `www` or apex, not both.
+- One protocol: HTTPS.
+- One trailing slash rule.
+- Lowercase paths.
+- Parameters that do not change content get canonicalised to the clean URL.
+- Paginated pages: self-canonical, keep links crawlable. `rel=next/prev` is not used by Google.
+- Faceted URLs: index only combinations with real demand, canonicalise or block the rest.
+
+Do not canonicalise every page to the homepage. That removes the site from the index.
+
+## Step 5: sitemaps
+
+- Only canonical, indexable, 200 URLs.
+- Under 50,000 URLs and 50 MB uncompressed per file; use a sitemap index above that.
+- `lastmod` must reflect a real content change. Fake freshness gets ignored.
+- Submit in Search Console and Bing Webmaster Tools.
+- Reference the sitemap in `robots.txt`.
+- Check for URLs that redirect, 404, or are noindex. Each one is noise.
+
+## Step 6: Core Web Vitals
+
+Use field data first (CrUX, Search Console), lab data only to diagnose. Thresholds at the 75th percentile:
+
+- LCP at or under 2.5s.
+- INP at or under 200ms.
+- CLS at or under 0.1.
+
+Work by template, not by page. The usual causes:
+
+- LCP: slow server or TTFB, render-blocking CSS, unoptimised hero image, lazy-loaded hero.
+- INP: long tasks from third-party scripts, hydration, heavy event handlers.
+- CLS: images without dimensions, injected banners, font swap, late ads.
+
+Fix the template once. Re-measure after 28 days; field data lags.
+
+## Step 7: mobile and parity
+
+Compare mobile and desktop for content, links, structured data, and metadata. Google indexes the mobile version. Content that exists only on desktop is content Google may never see.
+
+Check tap targets, viewport, font sizes, and horizontal scroll. These affect engagement and conversions even when indexing is fine.
+
+## Step 8: verify each fix
+
+| Fix | Verification |
+|---|---|
+| Removed noindex | URL Inspection, live test, then request indexing |
+| New redirect | `curl -I` shows one 301 hop to the final URL |
+| Canonical change | Confirm in rendered HTML and response headers |
+| Sitemap cleanup | Search Console shows the new count within days |
+| CWV improvement | Field data improves after the 28-day window |
+| robots.txt change | Fetch as Google, confirm the blocked path is open |
+
+Do not report a fix as done because it was deployed. Report it as done when the verification passes.
+
+## Fix patterns
+
+Only give code when the stack is known. Ask or read the repo first.
+
+- **Next.js**: use `generateMetadata` for title, description, canonical, and robots. Do not set `noindex` globally in `layout.tsx`. Render content on the server for pages that must rank.
+- **WordPress**: check SEO plugin settings before editing templates. A plugin and a theme can both emit canonicals. One source only.
+- **Shopify**: collection and product templates are shared. Check `theme.liquid` for canonical output and app-injected noindex. Variant URLs need a rule.
+
+## Checks
+
+- Crawl report has zero 5xx on money pages.
+- Money pages are reachable within 3 clicks of the homepage.
+- No money page is noindex or canonicalised elsewhere.
+- Sitemap has no redirects, 404s, or noindex URLs.
+- Mobile and desktop expose the same main content.
+- CWV passes at template level, not only the homepage.
+
+## Don't
+
+- Disallow a URL in robots.txt to remove it from the index. Use `noindex`, or remove it and return 410.
+- Canonicalise distinct pages to one page to "consolidate authority" without merging the content.
+- Chase a 100 Lighthouse score. Field data and the three metrics are the target.
+- Change URLs and content in the same release unless you have to.
+- Report index coverage from a `site:` query. It is an estimate that flatters large sites.
+
+## Files
+
+- `references/diagnostics.md`: not-indexed decision tree, status codes, canonical rules, common traps.
+- `scripts/crawl.mjs`, `scripts/internal-links.mjs`, `scripts/audit-page.mjs`.
+
+Last reviewed: 2026-11.
