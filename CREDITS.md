@@ -29,6 +29,8 @@ MIT License, Copyright (c) 2026 Ilias Ism
 Contributed the ship-it workflows: on-page fixes, internal linking,
 migration checklists, comparison pages, blog refresh, de-slopping.
 
+The file-by-file mapping is in [`docs/merge-map.md`](docs/merge-map.md).
+
 ## What changed
 
 - One skill per job instead of several overlapping ones. Three audits became

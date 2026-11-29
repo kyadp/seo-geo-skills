@@ -127,6 +127,7 @@ scripts/            crawl, page audit, link graph, JSON-LD and repo checks
 evals/triggers.json routing test cases
 tests/              script tests (node --test)
 docs/sources.md     primary documentation and volatile topics
+docs/merge-map.md   which source skill became which destination
 ```
 
 ## Contributing
