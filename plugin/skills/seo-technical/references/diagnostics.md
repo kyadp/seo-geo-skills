@@ -87,19 +87,10 @@ At the 75th percentile of real users:
 
 INP replaced FID in March 2024. Do not report FID as current.
 
-## Verification commands
+## Verification
 
-```powershell
-# Status and redirect chain
-curl.exe -sIL https://example.com/old-url
-
-# Robots and headers
-curl.exe -sI https://example.com/page | findstr /I "x-robots-tag canonical link"
-
-# Raw HTML vs rendered
-curl.exe -s https://example.com/page | findstr /I "<title> canonical noindex"
-```
-
-On macOS or Linux, replace `curl.exe` with `curl` and `findstr /I` with `grep -i`.
+- Request the URL and confirm the status and redirect chain. One 301 to the final 200 is the target.
+- Inspect response headers for `X-Robots-Tag`, `Link` and `Content-Type`.
+- Compare the raw HTML with the rendered DOM. View source first, then inspect the live DOM.
 
 For rendered comparison, open the page in a browser with JavaScript enabled and inspect the DOM. Do not assume the raw HTML is what Google indexes; do not assume the rendered DOM is what it gets either. Check both.

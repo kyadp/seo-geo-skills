@@ -61,7 +61,7 @@ The full list is in `references/checklist.md`.
 ## Step 4: launch
 
 1. Deploy the new site.
-2. Enable redirects and verify with `curl -sIL` on the sample.
+2. Enable redirects and verify the chain on the sample: one 301 to the final 200.
 3. Confirm the new URLs return 200 and the old ones return one 301 to the final URL.
 4. Submit the new sitemap in Search Console and Bing.
 5. Request indexing for the top 20 URLs.

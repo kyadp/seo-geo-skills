@@ -35,7 +35,7 @@ Copy this into the migration doc and tick items with a date and an owner.
 
 - [ ] Deploy
 - [ ] Redirects live
-- [ ] `curl -sIL` sample passes: one 301 hop, 200 at the end
+- [ ] Redirect sample passes: one 301 hop, 200 at the end
 - [ ] No `noindex` in production meta or headers
 - [ ] `robots.txt` allows crawling
 - [ ] Sitemap submitted in Search Console
@@ -63,24 +63,12 @@ Copy this into the migration doc and tick items with a date and an owner.
 - [ ] Pages with zero traffic investigated
 - [ ] Redirects kept in place
 
-## Verification commands
+## Verification
 
-```powershell
-# One hop, correct destination
-curl.exe -sIL https://old.example.com/page | findstr /I "HTTP/ location"
-
-# No noindex in production
-curl.exe -sI https://new.example.com/page | findstr /I "x-robots-tag"
-curl.exe -s https://new.example.com/page | findstr /I "noindex"
-
-# Sitemap status
-curl.exe -sI https://new.example.com/sitemap.xml | findstr /B "HTTP/"
-
-# robots.txt
-curl.exe -s https://new.example.com/robots.txt
-```
-
-On macOS or Linux, replace `curl.exe` with `curl` and `findstr /I` with `grep -i`.
+- Request the old URL and confirm one 301 to the final URL, then a 200.
+- Inspect response headers for `X-Robots-Tag` and the canonical `Link` header.
+- Confirm the new sitemap returns 200 and lists only new URLs.
+- Open `/robots.txt` and confirm it does not block the new site.
 
 ## Red flags
 

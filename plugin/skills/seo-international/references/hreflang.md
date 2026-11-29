@@ -62,13 +62,7 @@ Rules in this example:
 7. Confirm `x-default` exists once per cluster.
 8. Spot-check the rendered page on mobile; some tag managers inject the links late.
 
-Manual check with curl:
-
-```bash
-node -e "fetch('https://example.com/').then(r=>r.text()).then(t=>console.log((t.match(/<link[^>]*hreflang[^>]*>/g)||[]).join('\n')))"
-```
-
-Repeat for each URL in the cluster and compare by hand. For more than a handful of locales, script it.
+Manual check: fetch each URL and inspect its `<link rel="alternate" hreflang="...">` tags. View source or use a crawler; the point is to compare every URL in the cluster by hand. For more than a handful of locales, script it.
 
 ## Language and region codes
 

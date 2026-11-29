@@ -45,7 +45,7 @@ Check each gate:
 
 | Gate | How to check | Common failure |
 |---|---|---|
-| Status | crawl, `curl -I` | 5xx, redirect chains, soft 404 |
+| Status | crawl, response headers | 5xx, redirect chains, soft 404 |
 | Robots meta | HTML head | `noindex` left from staging |
 | X-Robots-Tag | response headers | set by a proxy or CDN |
 | robots.txt | `/robots.txt` | blocks the crawler, so `noindex` is never seen |
@@ -109,7 +109,7 @@ Check tap targets, viewport, font sizes, and horizontal scroll. These affect eng
 | Fix | Verification |
 |---|---|
 | Removed noindex | URL Inspection, live test, then request indexing |
-| New redirect | `curl -I` shows one 301 hop to the final URL |
+| New redirect | Response headers show one 301 hop to the final URL |
 | Canonical change | Confirm in rendered HTML and response headers |
 | Sitemap cleanup | Search Console shows the new count within days |
 | CWV improvement | Field data improves after the 28-day window |
