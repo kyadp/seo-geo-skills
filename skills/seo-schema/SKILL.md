@@ -35,6 +35,8 @@ Record what exists per template: types, required properties, invalid JSON, dupli
 
 Do not mark up a type the page does not show. A `Product` on a landing page with no price, review, or purchasable item is noise.
 
+Product has two levels. A product snippet needs `name` plus one of `offers`, `review` or `aggregateRating`. A merchant listing additionally needs `image` and `priceCurrency`.
+
 ## Step 3: one entity graph per page
 
 Use a single JSON-LD block with `@graph` and stable `@id` values. It prevents five disconnected blobs that describe the same company five ways.
