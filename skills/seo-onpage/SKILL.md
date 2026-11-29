@@ -44,6 +44,12 @@ The title is the ad. It has one job: earn the click from someone who already sea
 
 Write three options. Say what each one trades off. Pick one.
 
+| Weak | Better | Why it works |
+|---|---|---|
+| Home | Payroll software for restaurants with hourly staff | Names the buyer and the job |
+| Pricing | Pricing: $29 per seat, no setup fee | Puts the number in the result |
+| Our guide to technical SEO | Technical SEO checklist: 23 fixes before launch | Specific and scannable |
+
 ## Step 3: meta description
 
 Not a ranking factor. It is the pitch under the title.
@@ -53,6 +59,11 @@ Not a ranking factor. It is the pitch under the title.
 - Include a query variant naturally.
 - Do not repeat the title.
 - Do not write "Learn more about..." and stop.
+
+| Weak | Better |
+|---|---|
+| Learn more about our platform. | See how a 12-person team ships a site in a week, with the stack and the costs. |
+| We offer the best solutions for your business. | Compare plans, limits, and what happens when you outgrow the free tier. |
 
 ## Step 4: headings and structure
 
@@ -119,7 +130,7 @@ A patch list, not an essay:
 | Internal links | | | |
 | Images | | | |
 
-Then apply the changes if the user asked for edits. If the page is generated from a template or CMS field, name the field or file.
+Save the patch list to `seo/onpage-<slug>.md`. Then apply the changes if the user asked for edits. If the page is generated from a template or CMS field, name the field or file.
 
 ## Checks
 

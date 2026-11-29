@@ -5,7 +5,7 @@ description: Use when pages are not indexed, Googlebot sees different content, c
 
 # Technical SEO
 
-Crawl, render, index, canonicalise, serve. Fix in that order. Most "SEO is broken" reports are one stage failing and the rest blamed for it.
+Crawl, render, index, canonicalize, serve. Fix in that order. Most "SEO is broken" reports are one stage failing and the rest blamed for it.
 
 Start with evidence:
 
@@ -63,11 +63,11 @@ Decide the preferred URL for every template and enforce it:
 - One protocol: HTTPS.
 - One trailing slash rule.
 - Lowercase paths.
-- Parameters that do not change content get canonicalised to the clean URL.
+- Parameters that do not change content get canonicalized to the clean URL.
 - Paginated pages: self-canonical, keep links crawlable. `rel=next/prev` is not used by Google.
-- Faceted URLs: index only combinations with real demand, canonicalise or block the rest.
+- Faceted URLs: index only combinations with real demand, canonicalize or block the rest.
 
-Do not canonicalise every page to the homepage. That removes the site from the index.
+Do not canonicalize every page to the homepage. That removes the site from the index.
 
 ## Step 5: sitemaps
 
@@ -88,7 +88,7 @@ Use field data first (CrUX, Search Console), lab data only to diagnose. Threshol
 
 Work by template, not by page. The usual causes:
 
-- LCP: slow server or TTFB, render-blocking CSS, unoptimised hero image, lazy-loaded hero.
+- LCP: slow server or TTFB, render-blocking CSS, unoptimized hero image, lazy-loaded hero.
 - INP: long tasks from third-party scripts, hydration, heavy event handlers.
 - CLS: images without dimensions, injected banners, font swap, late ads.
 
@@ -121,11 +121,20 @@ Only give code when the stack is known. Ask or read the repo first.
 - **WordPress**: check SEO plugin settings before editing templates. A plugin and a theme can both emit canonicals. One source only.
 - **Shopify**: collection and product templates are shared. Check `theme.liquid` for canonical output and app-injected noindex. Variant URLs need a rule.
 
+## Output
+
+`seo/technical-YYYY-MM-DD.md`:
+
+- Crawl file and date.
+- Findings by stage: crawl, render, index, canonical, sitemap, CWV, mobile.
+- For each fix: URL pattern, cause, change, owner, verification.
+- A table of what was verified after deployment, with the check used.
+
 ## Checks
 
 - Crawl report has zero 5xx on money pages.
 - Money pages are reachable within 3 clicks of the homepage.
-- No money page is noindex or canonicalised elsewhere.
+- No money page is noindex or canonicalized elsewhere.
 - Sitemap has no redirects, 404s, or noindex URLs.
 - Mobile and desktop expose the same main content.
 - CWV passes at template level, not only the homepage.
@@ -133,7 +142,7 @@ Only give code when the stack is known. Ask or read the repo first.
 ## Don't
 
 - Disallow a URL in robots.txt to remove it from the index. Use `noindex`, or remove it and return 410.
-- Canonicalise distinct pages to one page to "consolidate authority" without merging the content.
+- Canonicalize distinct pages to one page to "consolidate authority" without merging the content.
 - Chase a 100 Lighthouse score. Field data and the three metrics are the target.
 - Change URLs and content in the same release unless you have to.
 - Report index coverage from a `site:` query. It is an estimate that flatters large sites.

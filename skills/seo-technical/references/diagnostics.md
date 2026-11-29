@@ -11,7 +11,7 @@ Work top to bottom. Stop at the first failure.
 3. **Fetched successfully?** Status must be 200. A 301 is fine if it resolves in one hop. A 5xx or a timeout is a server problem.
 4. **Allowed?** `robots.txt` must not block the URL or its resources. Check the exact user agent.
 5. **Indexable?** No `noindex` in the meta tag or `X-Robots-Tag`. No `none` value.
-6. **Canonical?** If the page canonicalises elsewhere, Google indexes the target, not this URL.
+6. **Canonical?** If the page canonicalizes elsewhere, Google indexes the target, not this URL.
 7. **Duplicate?** Near-duplicate content may be folded into another URL. Check the "Duplicate, Google chose different canonical" reason.
 8. **Rendered?** The main content must survive rendering. Compare raw and rendered HTML.
 9. **Quality?** Crawled and indexable pages can still be left out. Thin, spammy, or low-value pages are the usual reason.
@@ -66,7 +66,7 @@ A canonical that points to a redirect, a 404, or a noindex page is a bug.
 
 - **Trailing slash**: `/page` and `/page/` are different URLs unless one redirects.
 - **Case**: `/Page` and `/page` differ. Redirect or lowercase at the edge.
-- **Parameters**: `?utm_`, `?ref`, `?sort=`, session IDs. Canonicalise or block, and never link to them internally.
+- **Parameters**: `?utm_`, `?ref`, `?sort=`, session IDs. Canonicalize or block, and never link to them internally.
 - **Pagination**: keep links crawlable. Infinite scroll without links hides page 2 and beyond.
 - **Sitemap `lastmod`**: bumping every URL every deploy teaches Google to ignore it.
 - **Hreflang**: must be reciprocal, self-referencing, and use absolute URLs. See `seo-international`.

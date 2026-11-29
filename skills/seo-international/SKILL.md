@@ -28,7 +28,7 @@ Rules that break most implementations:
 - Use absolute URLs, including the protocol.
 - One `x-default` for the selector or global page.
 - Only annotate pages that actually have alternates.
-- Do not canonicalise a language page to a different language.
+- Do not canonicalize a language page to a different language.
 - Do not rely on hreflang to fix duplicate content. It is a signal, not a directive.
 
 Language and region codes:

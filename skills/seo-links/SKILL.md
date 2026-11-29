@@ -1,6 +1,6 @@
 ---
 name: seo-links
-description: Use when analysing a backlink profile, judging toxic links, deciding on disavow, or planning link acquisition and outreach.
+description: Use when analyzing a backlink profile, judging toxic links, deciding on disavow, or planning link acquisition and outreach.
 ---
 
 # Links
@@ -81,6 +81,22 @@ Each of these needs a page worth linking to. If the target page is thin, fix it 
 - One follow-up after 5 to 7 days. Then stop.
 - Track replies and placements in a sheet with dates.
 - Never pay for a dofollow link and call it a partnership. If money changes hands, it is an ad, and it should be nofollow or sponsored.
+
+```text
+Subject: your 2024 salary data is two years old
+
+Hi [name],
+
+Your post on agency salaries cites the 2024 survey. We ran the
+same survey for 2026 across 1,200 agencies and the median moved
+18%. The new table is here: [link]
+
+No pitch. Use it if it saves you an update.
+
+[Name]
+```
+
+One paragraph, one reason, one link. If the asset is not better than what they have, do not send the email.
 
 ```md
 # seo/outreach-YYYY-MM-DD.md

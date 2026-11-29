@@ -20,7 +20,7 @@ Most store SEO problems are duplication and crawl control, not content. Fix the 
 | Internal search | `/search?q=` | Never index |
 | Cart, account | `/cart`, `/account` | Never index |
 
-Crawl a sample of each with `scripts/crawl.mjs`. Check what is indexable, what canonicalises where, and how many URLs each facet creates.
+Crawl a sample of each with `scripts/crawl.mjs`. Check what is indexable, what canonicalizes where, and how many URLs each facet creates.
 
 ## Step 2: category pages
 
@@ -62,7 +62,7 @@ Check Search Console for variant URLs getting impressions. If they do, the varia
 Facets create infinite URL spaces. Decide per facet:
 
 - **Index**: combinations with real search demand and enough products (brand + category, a key attribute).
-- **Canonicalise**: combinations that duplicate the parent.
+- **Canonicalize**: combinations that duplicate the parent.
 - **Block**: sort, view, session, and tracking parameters.
 
 Rules:
@@ -85,9 +85,9 @@ A 200 page that says "no longer available" and nothing else is a soft 404. Add a
 
 ## Step 7: Shopify specifics
 
-- `/collections/all` often duplicates the full catalogue. Canonicalise or `noindex` it.
+- `/collections/all` often duplicates the full catalog. Canonicalize or `noindex` it.
 - `/products/<handle>` is the canonical product URL. Keep handles stable.
-- Variant URLs use query parameters; canonicalise them.
+- Variant URLs use query parameters; canonicalize them.
 - Apps add scripts, reviews, and sometimes `noindex`. Audit after every app install.
 - Collection pages can be sorted and filtered by URL. Check the generated links.
 - The sitemap is automatic, but it includes pages you may not want indexed.
@@ -110,6 +110,10 @@ A feed that disagrees with the page gets disapproved and erodes trust in the Mer
 - `noindex` internal search results.
 - Block the parameter in `robots.txt` only if the results have no SEO value and you accept the crawl tradeoff.
 - Use search logs to find missing categories and products. That is demand data, not just a crawl problem.
+
+## Output
+
+`seo/ecommerce-YYYY-MM-DD.md`: the template map, index rules per URL pattern, duplicate and variant findings, schema gaps, and feed mismatches. Include the crawl date and the sample size.
 
 ## Checks
 

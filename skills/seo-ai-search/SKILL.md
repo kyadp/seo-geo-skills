@@ -35,6 +35,14 @@ Run the set manually or with a tool. For each prompt, record:
 | Sentiment | neutral, positive, negative |
 | Notes | competitor cited, wrong fact, no sources |
 
+Example rows:
+
+| Date | Engine | Prompt | Cited URLs | Brand | Accurate |
+|---|---|---|---|---|---|
+| 2026-11-01 | ChatGPT | best crm for design agencies | competitor.com, g2.com | no | yes |
+| 2026-11-01 | Perplexity | what does example crm cost | example.com/pricing | yes | partly |
+| 2026-11-01 | Copilot | example crm vs competitor | competitor.com | no | yes |
+
 Metrics:
 
 - Citation share: prompts where your domain is cited ÷ prompts run.

@@ -66,7 +66,7 @@ A content rewrite on a noindexed page is wasted. Say that when it applies.
 
 | # | Finding | Evidence | URLs | Impact | Effort | Confidence | Fix with |
 |---|---|---|---|---|---|---|---|
-| 1 | 62% of product pages canonicalise to category | crawl JSON, 148/238 URLs | `/products/*` | High | M | High | `seo-technical` |
+| 1 | 62% of product pages canonicalize to category | crawl JSON, 148/238 URLs | `/products/*` | High | M | High | `seo-technical` |
 
 Rules for the table:
 

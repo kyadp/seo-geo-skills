@@ -27,7 +27,7 @@ This repo fixes all three: one skill per job, a shared `seo/context.md`, and scr
 | `seo-links` | Backlink profile, toxic links, disavow, acquisition, outreach |
 | `seo-local` | Google Business Profile, NAP, reviews, local pages |
 | `seo-ecommerce` | Category and product pages, facets, variants, Shopify |
-| `seo-international` | hreflang, URL structure, localisation |
+| `seo-international` | hreflang, URL structure, localization |
 | `seo-programmatic` | Pages at scale, thin-content gates, index control |
 | `seo-ai-search` | AI Overviews, ChatGPT, Perplexity, Copilot citations |
 | `seo-competitors` | SERP gaps, comparison pages, why a rival outranks you |

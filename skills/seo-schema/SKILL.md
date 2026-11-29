@@ -107,9 +107,9 @@ Passing a validator means the markup parses. It does not mean Google will show a
 
 ## Output
 
-- Patch or file for the JSON-LD, one block per page.
-- A short note listing each type, why it is there, and what is missing.
-- Validation output before and after.
+- `seo/schema-<template>.json`: validator output before and after.
+- The patch or file for the JSON-LD, one block per page.
+- A short note listing each type, why it is there, and what is still missing.
 
 ## Checks
 
