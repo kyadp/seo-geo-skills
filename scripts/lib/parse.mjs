@@ -74,9 +74,13 @@ export async function fetchPage(url, { timeout = 15000, headers = {} } = {}) {
 }
 
 function decodeBody(buf, contentType) {
-  const charset = /charset\s*=\s*"?([^";]+)"?/i.exec(contentType)?.[1]?.trim() || 'utf-8';
+  let charset = /charset\s*=\s*"?([^";]+)"?/i.exec(contentType)?.[1]?.trim();
+  if (!charset) {
+    const head = buf.subarray(0, 4096).toString('latin1');
+    charset = /<meta[^>]+charset\s*=\s*["']?([\w-]+)/i.exec(head)?.[1];
+  }
   try {
-    return new TextDecoder(charset).decode(buf);
+    return new TextDecoder(charset || 'utf-8').decode(buf);
   } catch {
     return buf.toString('utf8');
   }

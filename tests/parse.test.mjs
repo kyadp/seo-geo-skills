@@ -81,6 +81,28 @@ test('decodes the charset from the content-type header', async () => {
   }
 });
 
+test('sniffs a meta charset when the header has none', async () => {
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(
+      Buffer.concat([
+        Buffer.from('<meta charset="windows-1252"><p>caf'),
+        Buffer.from([0xe9]),
+        Buffer.from('</p>'),
+      ]),
+    );
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  try {
+    const page = await fetchPage(`http://127.0.0.1:${port}/`);
+    assert.match(page.body, /caf\u00e9/);
+  } finally {
+    server.close();
+  }
+});
+
 test('records redirect hops', async () => {
   const server = http.createServer((req, res) => {
     if (req.url === '/a') {

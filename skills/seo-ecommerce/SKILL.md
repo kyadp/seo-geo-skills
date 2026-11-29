@@ -20,7 +20,7 @@ Most store SEO problems are duplication and crawl control, not content. Fix the 
 | Internal search | `/search?q=` | Never index |
 | Cart, account | `/cart`, `/account` | Never index |
 
-Crawl a sample of each with `scripts/crawl.mjs`. Check what is indexable, what canonicalizes where, and how many URLs each facet creates.
+Crawl a sample of each with `scripts/crawl.mjs`. Run it from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. Check what is indexable, what canonicalizes where, and how many URLs each facet creates.
 
 ## Step 2: category pages
 

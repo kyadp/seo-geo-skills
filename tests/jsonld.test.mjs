@@ -38,6 +38,24 @@ test('AggregateOffer accepts lowPrice plus priceCurrency', () => {
   assert.equal(result.counts.error || 0, 0);
 });
 
+test('accepts priceSpecification arrays with nested currency', () => {
+  const out = run(
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"X","offers":{"@type":"Offer","priceSpecification":[{"@type":"UnitPriceSpecification","price":10,"priceCurrency":"USD"}]}}</script>',
+  );
+  const result = JSON.parse(out);
+  assert.equal(result.counts.error || 0, 0);
+});
+
+test('--out without a value fails before reading the page', () => {
+  assert.throws(
+    () => run('<p></p>', ['--out']),
+    (err) => {
+      assert.match(String(err.stderr), /--out needs/);
+      return true;
+    },
+  );
+});
+
 test('invalid JSON exits non-zero and names the block', () => {
   assert.throws(
     () =>

@@ -96,7 +96,7 @@ If a kill criterion hits, fix the data or the template. Adding more pages to a f
 - Do not link every page to every other page. That flattens importance.
 - Add the set to navigation only if it is a primary journey.
 
-Check with `scripts/internal-links.mjs` after a crawl. Orphans and depth spikes show up fast.
+Check with `scripts/internal-links.mjs` after a crawl. Run it from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. Orphans and depth spikes show up fast.
 
 ## Step 8: monitor
 

@@ -92,7 +92,7 @@ Zero dependencies, Node 20 or newer. The scripts ship with the repo, not inside 
 
 | Script | What it does |
 |---|---|
-| `node scripts/crawl.mjs <url> --max 100` | BFS crawl of one origin, respects `robots.txt`, writes JSON evidence |
+| `node scripts/crawl.mjs <url> --max 100` | BFS crawl of one origin, honors `User-agent: *` Disallow rules, writes JSON evidence |
 | `node scripts/audit-page.mjs <url\|file>` | Mechanical page checks: title, meta, H1, canonicals, alt text, internal links |
 | `node scripts/internal-links.mjs <crawl.json>` | Orphans, depth, most linked pages, wasted anchors, links to error pages |
 | `node scripts/validate-jsonld.mjs <url\|file>` | JSON-LD syntax, required properties, policy traps |

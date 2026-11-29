@@ -16,7 +16,9 @@ if (!file || /^(-h|--help)$/.test(file)) {
 const report = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const pages = report.pages.filter((p) => p.status === 200 && p.links);
 const byUrl = new Map(pages.map((p) => [normalizeUrl(p.url), p]));
-const statusByUrl = new Map(report.pages.map((p) => [normalizeUrl(p.url), p.status]));
+const statusByUrl = new Map(
+  report.pages.filter((p) => !p.skipped).map((p) => [normalizeUrl(p.url), p.status]),
+);
 const start = normalizeUrl(report.startUrl);
 
 const inbound = new Map();

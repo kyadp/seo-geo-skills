@@ -17,6 +17,10 @@ if (!target || /^(-h|--help)$/.test(target)) {
 const jsonOut = args.includes('--json');
 const outIndex = args.indexOf('--out');
 const outPath = outIndex >= 0 ? args[outIndex + 1] : null;
+if (outIndex >= 0 && (!outPath || outPath.startsWith('--'))) {
+  console.error('--out needs a file path');
+  process.exit(2);
+}
 let html;
 let source;
 
@@ -101,14 +105,19 @@ blocks.forEach((raw, blockIndex) => {
       }
       if (node.offers && typeof node.offers === 'object') {
         for (const offer of [].concat(node.offers)) {
+          const specs = [].concat(offer.priceSpecification || []);
+          const hasCurrency =
+            offer.priceCurrency !== undefined || specs.some((spec) => spec.priceCurrency !== undefined);
+
           if ([].concat(offer['@type'] || []).includes('AggregateOffer')) {
             if (offer.lowPrice === undefined) add('error', label, 'AggregateOffer is missing lowPrice');
-            if (offer.priceCurrency === undefined) add('error', label, 'AggregateOffer is missing priceCurrency');
+            if (!hasCurrency) add('error', label, 'AggregateOffer is missing priceCurrency');
             continue;
           }
-          const hasPrice = offer.price !== undefined || offer.priceSpecification?.price !== undefined;
+
+          const hasPrice = offer.price !== undefined || specs.some((spec) => spec.price !== undefined);
           if (!hasPrice) add('error', label, 'Offer is missing price or priceSpecification.price');
-          if (offer.priceCurrency === undefined) {
+          if (!hasCurrency) {
             add('warn', label, 'priceCurrency is recommended for snippets and required for merchant listings');
           }
         }

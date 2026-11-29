@@ -59,7 +59,10 @@ const add = (level, id, message, fix) => findings.push({ level, id, message, fix
 if (status !== 200) add('error', 'status', `HTTP ${status}`, 'Serve a 200 for a page meant to rank. Fix the status before anything else.');
 
 const xRobots = responseHeaders['x-robots-tag'] || '';
-if (/noindex/i.test(p.metaRobots) || /noindex/i.test(xRobots)) {
+const isNoindex = (value) =>
+  (value || '').toLowerCase().split(/[,\s]+/).some((token) => token === 'noindex' || token === 'none');
+
+if (isNoindex(p.metaRobots) || isNoindex(xRobots)) {
   add('error', 'noindex', `Noindex found (${p.metaRobots || xRobots})`, 'Remove noindex from a page that should rank. Check both the meta tag and the header.');
 }
 if (!p.title) add('error', 'title-missing', 'No title tag', 'Add a unique title that names the page and the thing people search for.');

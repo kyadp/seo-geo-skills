@@ -28,7 +28,10 @@ function parseFrontmatter(text) {
       while (i + 1 < lines.length && /^\s+/.test(lines[i + 1])) buf.push(lines[++i].trim());
       value = buf.join(' ');
     }
-    data[key] = value.replace(/^["']|["']$/g, '');
+    data[key] = value
+      .replace(/^["']|["']$/g, '')
+      .replace(/\\"/g, '"')
+      .replace(/\\\\/g, '\\');
   }
   return { data, body: text.slice(m[0].length) };
 }

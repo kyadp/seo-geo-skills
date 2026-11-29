@@ -38,9 +38,9 @@ const outPath = opt('out', path.join('seo', 'crawl', `${host}-${new Date().toISO
 const ASSET = /\.(pdf|jpe?g|png|gif|webp|svg|ico|zip|gz|rar|7z|mp4|mov|avi|mp3|wav|ogg|css|js|json|xml|txt|woff2?|ttf|eot)$/i;
 const TRACKING = /^(utm_|fbclid$|gclid$|msclkid$|mc_|_hs)/i;
 
-async function loadRobots() {
+async function loadRobots(forOrigin) {
   if (flag('ignore-robots')) return [];
-  const res = await fetchPage(`${origin}/robots.txt`, { timeout: 8000 });
+  const res = await fetchPage(`${forOrigin}/robots.txt`, { timeout: 8000 });
   if (!res.ok || !res.body) return [];
   const rules = [];
   let applies = false;
@@ -55,12 +55,17 @@ async function loadRobots() {
   return rules;
 }
 
-const robots = await loadRobots();
+const robotsCache = new Map();
+const seedRobots = await loadRobots(origin);
+robotsCache.set(origin, seedRobots);
 
-function blocked(url) {
-  if (!robots.length) return false;
+async function blocked(url) {
+  const forOrigin = new URL(url).origin;
+  if (!robotsCache.has(forOrigin)) robotsCache.set(forOrigin, await loadRobots(forOrigin));
+  const rules = robotsCache.get(forOrigin);
+  if (!rules.length) return false;
   const p = new URL(url).pathname;
-  return robots.some((rule) => (rule === '/' ? true : p.startsWith(rule)));
+  return rules.some((rule) => (rule === '/' ? true : p.startsWith(rule)));
 }
 
 function queueUrl(href) {
@@ -93,7 +98,7 @@ async function worker() {
     if (fetched >= max) return;
     fetched++;
 
-    if (blocked(url)) {
+    if (await blocked(url)) {
       pages.push({ url, status: 0, skipped: 'robots.txt' });
       continue;
     }
@@ -134,7 +139,11 @@ async function worker() {
       page.linksExternal = parsed.linksExternal;
       page.jsonLdTypes = parsed.jsonLdTypes;
       page.alternates = parsed.alternates;
-      page.links = parsed.links.map((l) => ({ href: l.href, text: l.text, internal: l.internal }));
+      page.links = parsed.links.map((l) => ({
+        href: queueUrl(l.href) || l.href,
+        text: l.text,
+        internal: l.internal,
+      }));
 
       for (const link of parsed.links) {
         if (!link.internal) continue;
@@ -154,9 +163,11 @@ async function worker() {
 
 await Promise.all(Array.from({ length: concurrency }, worker));
 
-const html = pages.filter((p) => /text\/html/i.test(p.contentType || ''));
+const fetchedPages = pages.filter((p) => !p.skipped && !p.duplicateOf);
+const skipped = pages.filter((p) => p.skipped).length;
+const html = fetchedPages.filter((p) => /text\/html/i.test(p.contentType || ''));
 const byStatus = {};
-for (const p of pages) byStatus[p.status] = (byStatus[p.status] || 0) + 1;
+for (const p of fetchedPages) byStatus[p.status] = (byStatus[p.status] || 0) + 1;
 
 const titleMap = new Map();
 for (const p of html) {
@@ -172,12 +183,13 @@ const duplicateTitles = [...titleMap.entries()]
 const report = {
   startUrl,
   fetchedAt: new Date().toISOString(),
-  robotsRules: robots,
+  robotsRules: seedRobots,
   summary: {
-    crawled: pages.length,
+    crawled: fetchedPages.length,
     htmlPages: html.length,
+    skipped,
     byStatus,
-    redirected: pages.filter((p) => p.redirected).length,
+    redirected: fetchedPages.filter((p) => p.redirected).length,
     duplicates: pages.filter((p) => p.duplicateOf).length,
     missingTitle: html.filter((p) => !p.title).length,
     missingDescription: html.filter((p) => !p.metaDescription).length,
@@ -196,10 +208,10 @@ fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, `${JSON.stringify(report, null, 2)}\n`);
 
 const s = report.summary;
-console.log(`Crawled ${s.crawled} URLs (${s.htmlPages} HTML) from ${startUrl}`);
+console.log(`Crawled ${s.crawled} URLs (${s.htmlPages} HTML), skipped ${s.skipped}, from ${startUrl}`);
 console.log(`Status: ${Object.entries(s.byStatus).map(([k, v]) => `${k}:${v}`).join(' ')}`);
 console.log(`Redirected: ${s.redirected} | Duplicates by final URL: ${s.duplicates}`);
 console.log(`Missing title: ${s.missingTitle} | Missing description: ${s.missingDescription} | Noindex: ${s.noindex}`);
 console.log(`No H1: ${s.noH1} | Multiple H1: ${s.multipleH1} | Duplicate titles: ${s.duplicateTitles.length}`);
-if (robots.length) console.log(`robots.txt Disallow rules applied: ${robots.length}`);
+if (seedRobots.length) console.log(`robots.txt Disallow rules applied to the seed host: ${seedRobots.length}`);
 console.log(`Wrote ${outPath}`);
