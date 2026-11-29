@@ -1,6 +1,6 @@
 ---
 name: seo-onpage
-description: "Use when improving one page or template: title, meta description, headings, content structure, internal links, images or click-through rate."
+description: "Use when improving one page or template: title, meta description, headings, content structure, contextual links, images or click-through rate."
 ---
 
 # On-page SEO
@@ -12,6 +12,8 @@ Run the mechanical check first:
 ```bash
 node scripts/audit-page.mjs https://example.com/page
 ```
+
+Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project.
 
 ## Step 1: name the query and the intent
 
@@ -85,7 +87,7 @@ Outline test: read only the headings. If they do not tell the page's story, the 
 
 For pages with no first-hand evidence, the fix is evidence, not more words. See `seo-content`.
 
-## Step 6: internal links
+## Step 6: contextual links and anchors
 
 - 3 to 6 contextual links to pages a reader needs next.
 - Anchor text describes the destination. "Pricing for teams" beats "click here".
@@ -93,11 +95,7 @@ For pages with no first-hand evidence, the fix is evidence, not more words. See 
 - Link from high-traffic pages to pages that convert.
 - Do not link the same anchor to different targets across the site.
 
-Check the graph:
-
-```bash
-node scripts/internal-links.mjs seo/crawl/report.json
-```
+For orphans, depth, and the site-wide link graph, use `seo-technical`.
 
 ## Step 7: images and media
 
@@ -152,6 +150,6 @@ Save the patch list to `seo/onpage-<slug>.md`. Then apply the changes if the use
 
 ## Files
 
-- `scripts/audit-page.mjs`, `scripts/internal-links.mjs`.
+- `scripts/audit-page.mjs`.
 
 Last reviewed: 2026-11.

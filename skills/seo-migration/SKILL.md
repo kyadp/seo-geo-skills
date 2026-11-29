@@ -20,6 +20,8 @@ Save these, with dates:
 - Indexed page count by section.
 - Internal link graph. `scripts/internal-links.mjs`.
 
+The scripts live in the `kyadp/seo-geo-skills` repo; clone it or copy `scripts/` into the project.
+
 Without a baseline, nobody can tell whether the migration worked. "Traffic came back eventually" is not evidence.
 
 ## Step 2: build the URL map

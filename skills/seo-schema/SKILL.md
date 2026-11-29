@@ -11,8 +11,10 @@ Markup describes what is already on the page. It does not create facts, and it w
 
 ```bash
 node scripts/validate-jsonld.mjs https://example.com/page
-node scripts/validate-jsonld.mjs https://example.com/page --json > seo/schema/page.json
+node scripts/validate-jsonld.mjs https://example.com/page --out seo/schema/page.json
 ```
+
+Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project.
 
 Record what exists per template: types, required properties, invalid JSON, duplicate entities. Then check Search Console, Enhancements, for the types Google already reports.
 

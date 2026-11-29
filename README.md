@@ -6,13 +6,13 @@ This is a rebuild, not a bundle. Three good MIT libraries were merged, the overl
 
 ## The problem it fixes
 
-Most SEO skill collections fail in the same three ways:
+Three failure modes show up again and again in SEO skill collections:
 
 1. **Three skills claim the same job.** You get three audits with different scoring, two schema skills, four AI-search opinions. The agent picks one at random.
 2. **Every skill re-asks the business.** Who is the customer, what is a lead worth, which page makes money. Without those facts, the agent optimizes the loudest page.
 3. **Nothing is checked.** The advice sounds right and is never verified against the crawl, the SERP, or the data.
 
-This repo fixes all three: one skill per job, a shared `seo/context.md`, and scripts that produce evidence instead of adjectives.
+This repo is built to avoid them: one skill per job, a shared `seo/context.md`, and scripts that produce evidence instead of adjectives.
 
 ## The skills
 
@@ -88,7 +88,7 @@ That shared folder is why the second skill is faster than the first. It reads wh
 
 ## Scripts
 
-Zero dependencies, Node 20 or newer. The skills call these; you can too.
+Zero dependencies, Node 20 or newer. The scripts ship with the repo, not inside each installed skill folder. Clone the repo or copy `scripts/` into the project; the paths below assume the repo root.
 
 | Script | What it does |
 |---|---|
@@ -114,7 +114,7 @@ The crawl is a sample, not a site-wide crawler. It parses HTML with regex, so it
 - **One job per skill.** If two skills answer the same prompt, one of them is wrong.
 - **Descriptions start with "Use when".** They describe the trigger, not the workflow, so the agent reads the skill instead of skimming a summary.
 - **Evidence rules.** Observed, reported, and inferred are kept separate. A finding without a URL or a number is not a finding.
-- **Dated claims.** Anything that changes (AI crawlers, rich results, metrics) carries a review date in `docs/sources.md`.
+- **Dated claims.** Anything that changes (AI crawlers, rich results, metrics) carries a review date at the end of its skill, with primary sources in `docs/sources.md`.
 - **Evals.** `evals/triggers.json` holds prompts that should and should not load each skill. It is a test set, not a badge.
 - **No fake numbers.** No invented statistics, no health score with decimal places.
 
@@ -125,8 +125,8 @@ The crawl is a sample, not a site-wide crawler. It parses HTML with regex, so it
 skills/             15 skills, each with SKILL.md and optional references/
 scripts/            crawl, page audit, link graph, JSON-LD and repo checks
 evals/triggers.json routing test cases
-tests/              parser tests (node --test)
-docs/sources.md     primary documentation and review dates
+tests/              script tests (node --test)
+docs/sources.md     primary documentation and volatile topics
 ```
 
 ## Contributing

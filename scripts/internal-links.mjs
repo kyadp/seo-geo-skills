@@ -2,19 +2,21 @@
 // Internal link graph from a crawl.mjs report.
 // Answers: which pages have no inbound links, how deep they sit, which pages
 // get the most links, and which anchors are wasted on "click here".
+// Orphans and depth are relative to this crawl sample, not the whole site.
 
 import fs from 'node:fs';
-import { normalizeUrl, sameOrigin } from './lib/parse.mjs';
+import { normalizeUrl } from './lib/parse.mjs';
 
 const file = process.argv[2];
-if (!file) {
+if (!file || /^(-h|--help)$/.test(file)) {
   console.error('Usage: node scripts/internal-links.mjs <seo/crawl/report.json> [--json]');
-  process.exit(2);
+  process.exit(file ? 0 : 2);
 }
 
-const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+const report = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const pages = report.pages.filter((p) => p.status === 200 && p.links);
 const byUrl = new Map(pages.map((p) => [normalizeUrl(p.url), p]));
+const statusByUrl = new Map(report.pages.map((p) => [normalizeUrl(p.url), p.status]));
 const start = normalizeUrl(report.startUrl);
 
 const inbound = new Map();
@@ -67,9 +69,9 @@ for (const page of pages) {
   for (const link of page.links || []) {
     if (!link.internal) continue;
     const target = normalizeUrl(link.href);
-    const hit = byUrl.get(target);
-    if (!hit) continue;
-    if (hit.status >= 400 || hit.status === 0) broken.push({ from: page.url, to: target, status: hit.status });
+    const status = statusByUrl.get(target);
+    if (status === undefined) continue;
+    if (status >= 400 || status === 0) broken.push({ from: page.url, to: target, status });
   }
 }
 
@@ -101,10 +103,11 @@ if (process.argv.includes('--json')) {
 
 console.log('# Internal link graph\n');
 console.log(`Pages with HTML: ${pages.length}`);
-console.log(`Orphans (no internal inbound): ${orphans.length}`);
-console.log(`Unreachable from start: ${unreachable.length}`);
+console.log(`Orphans (no internal inbound in this sample): ${orphans.length}`);
+console.log(`Unreachable from start in this sample: ${unreachable.length}`);
 console.log(`Depth: ${Object.entries(depthBuckets).sort((a, b) => a[0] - b[0]).map(([d, n]) => `${d}:${n}`).join(' ') || 'n/a'}`);
-console.log(`Broken internal links: ${broken.length}\n`);
+console.log(`Broken internal links: ${broken.length}`);
+console.log('Orphans and depth are relative to this crawl sample. A page may be linked from a URL outside it.\n');
 
 if (orphans.length) {
   console.log('## Orphans');

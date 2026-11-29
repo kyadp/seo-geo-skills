@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { attr, normalizeUrl, parseHtml } from '../scripts/lib/parse.mjs';
+import http from 'node:http';
+import { attr, fetchPage, normalizeUrl, parseHtml } from '../scripts/lib/parse.mjs';
 
 const html = `<!doctype html>
 <html lang="en">
@@ -62,4 +63,44 @@ test('reads attribute values in three quote styles', () => {
   assert.equal(attr("<a href='/x'>", 'href'), '/x');
   assert.equal(attr('<img alt=plain>', 'alt'), 'plain');
   assert.equal(attr('<img src="a">', 'alt'), null);
+});
+
+test('decodes the charset from the content-type header', async () => {
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'text/html; charset=windows-1252' });
+    res.end(Buffer.from([0x3c, 0x70, 0x3e, 0x63, 0x61, 0x66, 0xe9, 0x3c, 0x2f, 0x70, 0x3e]));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  try {
+    const page = await fetchPage(`http://127.0.0.1:${port}/`);
+    assert.match(page.body, /caf\u00e9/);
+  } finally {
+    server.close();
+  }
+});
+
+test('records redirect hops', async () => {
+  const server = http.createServer((req, res) => {
+    if (req.url === '/a') {
+      res.writeHead(302, { location: '/b' });
+      res.end();
+      return;
+    }
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end('<title>B</title>');
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  try {
+    const page = await fetchPage(`http://127.0.0.1:${port}/a`);
+    assert.equal(page.status, 200);
+    assert.equal(page.finalUrl, `http://127.0.0.1:${port}/b`);
+    assert.equal(page.hops.length, 1);
+    assert.equal(page.hops[0].status, 302);
+  } finally {
+    server.close();
+  }
 });

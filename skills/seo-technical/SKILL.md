@@ -15,6 +15,8 @@ node scripts/internal-links.mjs seo/crawl/example.json
 node scripts/audit-page.mjs https://example.com/key-page
 ```
 
+Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project.
+
 ## Step 1: crawl and discovery
 
 - Are important URLs reachable by internal links, not only the sitemap?
@@ -111,7 +113,7 @@ Check tap targets, viewport, font sizes, and horizontal scroll. These affect eng
 | Canonical change | Confirm in rendered HTML and response headers |
 | Sitemap cleanup | Search Console shows the new count within days |
 | CWV improvement | Field data improves after the 28-day window |
-| robots.txt change | Fetch as Google, confirm the blocked path is open |
+| robots.txt change | URL Inspection, Test live URL, confirm the blocked path is open |
 
 Do not report a fix as done because it was deployed. Report it as done when the verification passes.
 

@@ -1,6 +1,6 @@
 ---
 name: seo-content
-description: "Use when planning, briefing, drafting, refreshing or editing SEO content, or when pages are thin, cannibalising each other, or need first-hand proof."
+description: "Use when planning, briefing, drafting, refreshing or editing SEO content, or when a single page is thin, cannibalizes another, or needs first-hand proof."
 ---
 
 # SEO content
@@ -157,7 +157,7 @@ For a merge: keep the URL with links and traffic, fold in the useful sections, r
 - Write 3,000 words because a competitor did.
 - Add keywords the page does not answer.
 - Rewrite a page that already ranks and converts without a measured reason.
-- Use AI to generate filler sections around a thin idea. The thin idea is the problem.
+- Use AI to generate filler sections around an idea you have not tested.
 - Publish a statistic without a source and a date.
 - Change the URL and the content at the same time unless you have to.
 

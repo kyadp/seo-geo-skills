@@ -30,6 +30,7 @@ Before trusting a number:
 
 - **Search Console property**: domain property covers all subdomains and protocols. URL-prefix property covers one. Know which one you are reading.
 - **GA4**: conversions are marked, consent mode is configured, internal traffic is filtered, and bot filtering is on.
+- **PostHog**: autocapture and custom events can double-count. Check which event backs each conversion.
 - **Bing Webmaster Tools**: verified, sitemap submitted.
 - **Duplicate tags**: one analytics tag per page. A tag manager and a hardcoded tag double-count.
 - **SPA routing**: route changes send page views. Many do not by default.
@@ -40,13 +41,13 @@ If tracking is broken, fix it before explaining a trend. A "traffic drop" that i
 
 ## Step 3: read Search Console correctly
 
-Search Console is a sample, not a ledger.
+Search Console is a filtered view, not a ledger.
 
 - Impressions are search results seen, not visits.
 - Average position is an average weighted by impressions, not your rank for one query.
 - Clicks and impressions come with a 2 to 3 day delay.
 - Low-volume queries are grouped under "(other)".
-- Some reports are sampled or thresholded.
+- Low-volume data is thresholded or grouped; totals may not match across filters.
 - The 16-month window is the maximum; export before you lose history.
 - URL Inspection is live and does not match the bulk report.
 

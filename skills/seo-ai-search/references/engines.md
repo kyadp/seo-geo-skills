@@ -18,6 +18,7 @@ Reviewed 2026-11. Bot names and policies change. Verify against the provider's o
 | `PerplexityBot` | Perplexity | Search index | Removes the page from Perplexity results |
 | `Perplexity-User` | Perplexity | User-triggered fetch | Blocks live fetches |
 | `Applebot` | Apple | Siri, Spotlight, Safari suggestions | Removes Apple surfaces |
+| `Applebot-Extended` | Apple | Apple Intelligence model training | Training only; does not remove Apple search surfaces |
 | `CCBot` | Common Crawl | Open crawl corpus | Removes the page from Common Crawl derivatives |
 
 The common mistake: blocking a training bot and assuming it removes the site from the assistant. Search and training are separate controls at OpenAI, Anthropic, and Google.
@@ -57,7 +58,7 @@ This is a pattern, not a rule. Sample your own prompts.
 | Goal | Action |
 |---|---|
 | Appear in AI answers | Allow search bots: `Googlebot`, `OAI-SearchBot`, `PerplexityBot`, `Bingbot`, `Claude-SearchBot` |
-| Keep training data out | Block training bots: `GPTBot`, `ClaudeBot`, `Google-Extended`, `CCBot` |
+| Keep training data out | Block training bots: `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot` |
 | Both | Allow search bots, block training bots. They are separate tokens |
 | Licensing revenue | This is a business decision, not a robots.txt trick. Talk to the provider |
 

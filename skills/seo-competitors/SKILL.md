@@ -93,7 +93,7 @@ Monthly:
 - New AI citations for the shared prompts.
 - Link growth on their money pages.
 
-Keep a dated log. A competitor snapshot without a date is trivia.
+Keep a dated log.
 
 ## Output
 

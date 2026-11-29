@@ -59,7 +59,7 @@ If the budget only covers translation, publish fewer markets well. Ten weak loca
 
 ## Step 4: geo-targeting without IP redirects
 
-- Search Console's international targeting report was retired in 2022. There is no geo-targeting setting to configure.
+- Google retired the international targeting report in Search Console. There is no geo-targeting setting to configure.
 - Do not auto-redirect by IP. Googlebot crawls mostly from the United States, and users hate being forced.
 - Offer a visible language and region switcher. Remember the choice with a cookie.
 - Use hreflang, local content, local links, and local currency as the signals.

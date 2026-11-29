@@ -33,15 +33,18 @@ Required means Google documents it as needed for the feature. Recommended means 
 | Property | Status | Notes |
 |---|---|---|
 | `name` | Required | Product name |
-| `image` | Required | Absolute URL |
+| `image` | Required for merchant listings, recommended for snippets | Absolute URL |
 | `offers` | One of offers, review, aggregateRating | `Offer` or `AggregateOffer` |
-| `offers.price` | Required in Offer | Number, not a range string |
-| `offers.priceCurrency` | Required in Offer | ISO 4217, e.g. `USD` |
+| `offers.price` | Required in `Offer`, or `priceSpecification.price` | Number, not a range string |
+| `offers.priceCurrency` | Recommended for snippets, required for merchant listings | ISO 4217, e.g. `USD` |
+| `offers.lowPrice` | Required in `AggregateOffer` | Lowest price |
 | `offers.availability` | Recommended | `https://schema.org/InStock` |
 | `brand` | Recommended | `Brand` with name |
 | `sku`, `gtin13`, `mpn` | Recommended | Match the merchant feed |
 | `aggregateRating` | Conditional | Only with real, visible reviews |
 | `review` | Conditional | Real reviews with `author` and `reviewRating` |
+
+Product snippets need `name` plus one of `offers`, `review` or `aggregateRating`. Merchant listings additionally require `image` and `priceCurrency`.
 
 Do not add `aggregateRating` to `Organization` or `LocalBusiness`. Google does not show self-serving reviews.
 
@@ -140,6 +143,5 @@ Only mark up questions visible on the page. Rich results have been limited to go
 | `HowTo` | Rich result retired September 2023. Markup still valid |
 | `FAQPage` | Rich result limited since August 2023 |
 | `SearchAction` sitelinks search box | Retired late 2024 |
-| `SpecialAnnouncement` | Retired 2025 |
 
 Keep the markup only if another consumer (an AI agent, a data partner) uses it. Do not promise a search result.

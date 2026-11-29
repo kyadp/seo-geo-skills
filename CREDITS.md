@@ -38,7 +38,7 @@ migration checklists, comparison pages, blog refresh, de-slopping.
 - Numbered workflows with named outputs, checks and stop conditions.
 - Working Node scripts for the deterministic parts: crawling, page checks,
   internal link graphs, JSON-LD validation.
-- Trigger evals and a validator, so a broken skill fails CI instead of
+- Trigger evals and a validator, so a broken skill fails the check instead of
   quietly rotting.
 - Full rewrite of the prose in plain English. Claims that go stale carry a
   review date.

@@ -4,16 +4,19 @@
 // Rich results depend on the page, not only the markup.
 
 import fs from 'node:fs';
+import path from 'node:path';
 import { fetchPage, parseHtml } from './lib/parse.mjs';
 
 const args = process.argv.slice(2);
 const target = args[0];
-if (!target) {
-  console.error('Usage: node scripts/validate-jsonld.mjs <url|file.html> [--json]');
-  process.exit(2);
+if (!target || /^(-h|--help)$/.test(target)) {
+  console.log('Usage: node scripts/validate-jsonld.mjs <url|file.html> [--json] [--out file]');
+  process.exit(target ? 0 : 2);
 }
 
 const jsonOut = args.includes('--json');
+const outIndex = args.indexOf('--out');
+const outPath = outIndex >= 0 ? args[outIndex + 1] : null;
 let html;
 let source;
 
@@ -38,7 +41,7 @@ const REQUIRED = {
   Article: ['headline', 'image', 'datePublished', 'author'],
   NewsArticle: ['headline', 'image', 'datePublished', 'author'],
   BlogPosting: ['headline', 'image', 'datePublished', 'author'],
-  Product: ['name', 'image'],
+  Product: ['name'],
   FAQPage: ['mainEntity'],
   BreadcrumbList: ['itemListElement'],
   LocalBusiness: ['name', 'address'],
@@ -93,11 +96,20 @@ blocks.forEach((raw, blockIndex) => {
       if (!node.offers && !node.review && !node.aggregateRating) {
         add('error', label, 'Product needs at least one of offers, review or aggregateRating');
       }
+      if (!node.image) {
+        add('warn', label, 'image is recommended for product snippets and required for merchant listings');
+      }
       if (node.offers && typeof node.offers === 'object') {
-        const offers = [].concat(node.offers);
-        for (const offer of offers) {
-          for (const prop of ['price', 'priceCurrency']) {
-            if (offer[prop] === undefined) add('error', label, `offers is missing ${prop}`);
+        for (const offer of [].concat(node.offers)) {
+          if ([].concat(offer['@type'] || []).includes('AggregateOffer')) {
+            if (offer.lowPrice === undefined) add('error', label, 'AggregateOffer is missing lowPrice');
+            if (offer.priceCurrency === undefined) add('error', label, 'AggregateOffer is missing priceCurrency');
+            continue;
+          }
+          const hasPrice = offer.price !== undefined || offer.priceSpecification?.price !== undefined;
+          if (!hasPrice) add('error', label, 'Offer is missing price or priceSpecification.price');
+          if (offer.priceCurrency === undefined) {
+            add('warn', label, 'priceCurrency is recommended for snippets and required for merchant listings');
           }
         }
       }
@@ -164,9 +176,16 @@ function flatten(data) {
 
 const counts = findings.reduce((acc, f) => ({ ...acc, [f.level]: (acc[f.level] || 0) + 1 }), {});
 const result = { source, blocks: blocks.length, nodes: nodeCount, findings, counts };
+const payload = JSON.stringify(result, null, 2);
+
+if (outPath) {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, `${payload}\n`);
+  console.log(`Wrote ${outPath}`);
+}
 
 if (jsonOut) {
-  console.log(JSON.stringify(result, null, 2));
+  if (!outPath) console.log(payload);
 } else {
   console.log(`# JSON-LD check\n`);
   console.log(`Source: ${source}`);

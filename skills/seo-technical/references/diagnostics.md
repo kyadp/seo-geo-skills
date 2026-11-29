@@ -89,15 +89,17 @@ INP replaced FID in March 2024. Do not report FID as current.
 
 ## Verification commands
 
-```bash
+```powershell
 # Status and redirect chain
-curl -sIL https://example.com/old-url
+curl.exe -sIL https://example.com/old-url
 
 # Robots and headers
-curl -sI https://example.com/page | grep -i "x-robots-tag\|canonical\|link"
+curl.exe -sI https://example.com/page | findstr /I "x-robots-tag canonical link"
 
 # Raw HTML vs rendered
-curl -s https://example.com/page | grep -i "<title>\|canonical\|noindex"
+curl.exe -s https://example.com/page | findstr /I "<title> canonical noindex"
 ```
+
+On macOS or Linux, replace `curl.exe` with `curl` and `findstr /I` with `grep -i`.
 
 For rendered comparison, open the page in a browser with JavaScript enabled and inspect the DOM. Do not assume the raw HTML is what Google indexes; do not assume the rendered DOM is what it gets either. Check both.

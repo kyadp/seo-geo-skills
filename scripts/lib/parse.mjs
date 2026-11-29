@@ -4,41 +4,81 @@
 
 const UA = 'seo-geo-skills/0.1 (+https://github.com/kyadp/seo-geo-skills)';
 
+const REDIRECT_CODES = new Set([301, 302, 303, 307, 308]);
+
 export async function fetchPage(url, { timeout = 15000, headers = {} } = {}) {
   const started = Date.now();
+  const hops = [];
+  let current = url;
+
   try {
-    const res = await fetch(url, {
-      redirect: 'follow',
-      signal: AbortSignal.timeout(timeout),
-      headers: {
-        'user-agent': UA,
-        accept: 'text/html,application/xhtml+xml',
-        ...headers,
-      },
-    });
-    const buf = Buffer.from(await res.arrayBuffer());
-    return {
-      ok: res.ok,
-      status: res.status,
-      finalUrl: res.url || url,
-      contentType: res.headers.get('content-type') || '',
-      bytes: buf.length,
-      ms: Date.now() - started,
-      body: buf.toString('utf8'),
-      headers: Object.fromEntries(res.headers),
-    };
+    // Follow redirects by hand so the chain is visible to the caller.
+    for (let i = 0; i < 6; i++) {
+      const res = await fetch(current, {
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeout),
+        headers: {
+          'user-agent': UA,
+          accept: 'text/html,application/xhtml+xml',
+          ...headers,
+        },
+      });
+
+      if (REDIRECT_CODES.has(res.status)) {
+        const location = res.headers.get('location');
+        await res.arrayBuffer().catch(() => {});
+        if (!location) {
+          return failure('redirect without a Location header');
+        }
+        const next = new URL(location, current).toString();
+        hops.push({ status: res.status, url: current, location: next });
+        current = next;
+        continue;
+      }
+
+      const buf = Buffer.from(await res.arrayBuffer());
+      const contentType = res.headers.get('content-type') || '';
+      return {
+        ok: res.ok,
+        status: res.status,
+        finalUrl: current,
+        contentType,
+        bytes: buf.length,
+        ms: Date.now() - started,
+        body: decodeBody(buf, contentType),
+        headers: Object.fromEntries(res.headers),
+        hops,
+        redirected: hops.length > 0,
+      };
+    }
+    return failure('too many redirects');
   } catch (err) {
+    return failure(err?.name === 'TimeoutError' ? 'timeout' : String(err?.message || err));
+  }
+
+  function failure(message) {
     return {
       ok: false,
       status: 0,
-      finalUrl: url,
+      finalUrl: current,
       contentType: '',
       bytes: 0,
       ms: Date.now() - started,
       body: '',
       headers: {},
-      error: err?.name === 'TimeoutError' ? 'timeout' : String(err?.message || err),
+      hops,
+      redirected: hops.length > 0,
+      error: message,
     };
+  }
+}
+
+function decodeBody(buf, contentType) {
+  const charset = /charset\s*=\s*"?([^";]+)"?/i.exec(contentType)?.[1]?.trim() || 'utf-8';
+  try {
+    return new TextDecoder(charset).decode(buf);
+  } catch {
+    return buf.toString('utf8');
   }
 }
 
@@ -49,15 +89,21 @@ export function attr(tag, name) {
   return decodeEntities(m[1] ?? m[2] ?? m[3] ?? '');
 }
 
+const NAMED_ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  mdash: '\u2014', ndash: '\u2013', hellip: '\u2026',
+  lsquo: '\u2018', rsquo: '\u2019', ldquo: '\u201c', rdquo: '\u201d',
+  laquo: '\u00ab', raquo: '\u00bb', copy: '\u00a9', reg: '\u00ae',
+  trade: '\u2122', euro: '\u20ac', pound: '\u00a3', yen: '\u00a5',
+  times: '\u00d7', middot: '\u00b7', bull: '\u2022', deg: '\u00b0',
+  plusmn: '\u00b1', frac12: '\u00bd', sect: '\u00a7', para: '\u00b6',
+};
+
 export function decodeEntities(s) {
   return s
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => safeChar(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => safeChar(parseInt(d, 10)))
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
+    .replace(/&([a-z][a-z0-9]+);/gi, (match, name) => NAMED_ENTITIES[name.toLowerCase()] ?? match)
     .replace(/&amp;/g, '&');
 }
 

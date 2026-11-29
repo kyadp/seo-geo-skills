@@ -65,7 +65,7 @@ Rules in this example:
 Manual check with curl:
 
 ```bash
-curl -s https://example.com/ | grep -o '<link[^>]*hreflang[^>]*>'
+node -e "fetch('https://example.com/').then(r=>r.text()).then(t=>console.log((t.match(/<link[^>]*hreflang[^>]*>/g)||[]).join('\n')))"
 ```
 
 Repeat for each URL in the cluster and compare by hand. For more than a handful of locales, script it.

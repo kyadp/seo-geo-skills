@@ -20,7 +20,7 @@ Other traps:
 
 - Data is delayed 2 to 3 days.
 - Low-volume queries are grouped as "(other)".
-- Some reports are sampled; totals may not add up across filters.
+- Low-volume data is thresholded or grouped; totals may not add up across filters.
 - The 16-month window is a rolling maximum.
 - Domain property and URL-prefix property can report different totals.
 - Brand and non-brand are not labeled. Build a regex and document it.

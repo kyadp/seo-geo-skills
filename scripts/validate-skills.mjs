@@ -103,6 +103,8 @@ for (const name of dirs) {
   for (const m of text.matchAll(/`(references\/[^`]+)`/g)) refs.add(path.join(dir, m[1]));
   for (const m of text.matchAll(/\]\((?:\.\/)?(scripts\/[^)#\s]+)/g)) refs.add(path.join(root, m[1]));
   for (const m of text.matchAll(/`(scripts\/[^`]+)`/g)) refs.add(path.join(root, m[1]));
+  for (const m of text.matchAll(/\]\((?:\.\/)?(skills\/[^)#\s]+)/g)) refs.add(path.join(root, m[1]));
+  for (const m of text.matchAll(/`(skills\/[^`]+)`/g)) refs.add(path.join(root, m[1]));
   for (const ref of refs) {
     if (!fs.existsSync(ref)) fail(name, `referenced file does not exist: ${path.relative(root, ref)}`);
   }

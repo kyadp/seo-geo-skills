@@ -65,20 +65,22 @@ Copy this into the migration doc and tick items with a date and an owner.
 
 ## Verification commands
 
-```bash
+```powershell
 # One hop, correct destination
-curl -sIL https://old.example.com/page | grep -iE "HTTP/|location:"
+curl.exe -sIL https://old.example.com/page | findstr /I "HTTP/ location"
 
 # No noindex in production
-curl -sI https://new.example.com/page | grep -i "x-robots-tag"
-curl -s https://new.example.com/page | grep -i "noindex"
+curl.exe -sI https://new.example.com/page | findstr /I "x-robots-tag"
+curl.exe -s https://new.example.com/page | findstr /I "noindex"
 
 # Sitemap status
-curl -sI https://new.example.com/sitemap.xml | head -n 1
+curl.exe -sI https://new.example.com/sitemap.xml | findstr /B "HTTP/"
 
 # robots.txt
-curl -s https://new.example.com/robots.txt
+curl.exe -s https://new.example.com/robots.txt
 ```
+
+On macOS or Linux, replace `curl.exe` with `curl` and `findstr /I` with `grep -i`.
 
 ## Red flags
 

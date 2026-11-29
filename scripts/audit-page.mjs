@@ -4,13 +4,13 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fetchPage, normalizeUrl, parseHtml } from './lib/parse.mjs';
+import { fetchPage, parseHtml } from './lib/parse.mjs';
 
 const args = process.argv.slice(2);
 const target = args[0];
-if (!target) {
-  console.error('Usage: node scripts/audit-page.mjs <url|file.html> [--min-words 300] [--json] [--strict]');
-  process.exit(2);
+if (!target || /^(-h|--help)$/.test(target)) {
+  console.log('Usage: node scripts/audit-page.mjs <url|file.html> [--min-words 300] [--json] [--strict]');
+  process.exit(target ? 0 : 2);
 }
 
 const opt = (name, fallback) => {
@@ -23,6 +23,8 @@ let html;
 let finalUrl;
 let status = 200;
 let meta = {};
+let responseHeaders = {};
+let hops = [];
 const isUrl = /^https?:\/\//i.test(target);
 
 if (isUrl) {
@@ -30,6 +32,8 @@ if (isUrl) {
   html = res.body;
   finalUrl = res.finalUrl;
   status = res.status;
+  responseHeaders = res.headers || {};
+  hops = res.hops || [];
   meta = { ms: res.ms, bytes: res.bytes, error: res.error };
   if (!html && res.error) {
     console.error(`Fetch failed: ${res.error}`);
@@ -40,12 +44,24 @@ if (isUrl) {
   finalUrl = `file://${path.resolve(target)}`;
 }
 
+const documentUrl = (value) => {
+  try {
+    return new URL(value).href;
+  } catch {
+    return value;
+  }
+};
+
 const p = parseHtml(html, finalUrl);
 const findings = [];
 const add = (level, id, message, fix) => findings.push({ level, id, message, fix });
 
 if (status !== 200) add('error', 'status', `HTTP ${status}`, 'Serve a 200 for a page meant to rank. Fix the status before anything else.');
-if (/noindex/i.test(p.metaRobots)) add('error', 'noindex', `Robots meta says "${p.metaRobots}"`, 'Remove noindex from a page that should rank. Check X-Robots-Tag headers too.');
+
+const xRobots = responseHeaders['x-robots-tag'] || '';
+if (/noindex/i.test(p.metaRobots) || /noindex/i.test(xRobots)) {
+  add('error', 'noindex', `Noindex found (${p.metaRobots || xRobots})`, 'Remove noindex from a page that should rank. Check both the meta tag and the header.');
+}
 if (!p.title) add('error', 'title-missing', 'No title tag', 'Add a unique title that names the page and the thing people search for.');
 else {
   if (p.titleLength < 15) add('warn', 'title-short', `Title is ${p.titleLength} chars`, 'Say more than the brand or one word. Aim for 15 to 60 characters.');
@@ -62,8 +78,8 @@ if (p.headings.h2.length === 0) add('warn', 'h2-missing', 'No H2s', 'Break the p
 if (p.wordCount < minWords) add('warn', 'thin', `${p.wordCount} words (min ${minWords})`, 'Add substance or merge the page. Do not pad.');
 
 if (!p.canonical) add('info', 'canonical-missing', 'No canonical link', 'Add a self-referencing canonical if the site has duplicate URL variants.');
-else if (isUrl && normalizeUrl(p.canonical) !== normalizeUrl(finalUrl)) {
-  add('warn', 'canonical-other', `Canonical points to ${p.canonical}`, 'Confirm that is intentional. A page that canonicalises elsewhere will not rank.');
+else if (isUrl && documentUrl(p.canonical) !== documentUrl(finalUrl)) {
+  add('warn', 'canonical-other', `Canonical points to ${p.canonical}`, 'Confirm that is intentional. A page that canonicalizes elsewhere will not rank.');
 }
 
 if (p.images.missingAlt > 0) add('warn', 'alt-missing', `${p.images.missingAlt} of ${p.images.total} images have no alt attribute`, 'Describe informative images. Use alt="" only for decoration.');
@@ -74,7 +90,19 @@ if (!p.og.title || !p.og.description || !p.og.image) add('info', 'og-incomplete'
 if (!p.jsonLdTypes.length) add('info', 'jsonld-missing', 'No JSON-LD', 'Add structured data only for things visible on the page. See the schema skill.');
 
 const counts = findings.reduce((acc, f) => ({ ...acc, [f.level]: (acc[f.level] || 0) + 1 }), {});
-const result = { url: finalUrl, status, ...meta, title: p.title, titleLength: p.titleLength, wordCount: p.wordCount, h1, findings, counts };
+const result = {
+  url: finalUrl,
+  status,
+  ...meta,
+  redirects: hops.length,
+  hops,
+  title: p.title,
+  titleLength: p.titleLength,
+  wordCount: p.wordCount,
+  h1,
+  findings,
+  counts,
+};
 
 if (args.includes('--json')) {
   console.log(JSON.stringify(result, null, 2));
@@ -82,6 +110,7 @@ if (args.includes('--json')) {
   console.log(`# Page audit\n`);
   console.log(`URL: ${finalUrl}`);
   console.log(`Status: ${status}${meta.ms ? ` (${meta.ms} ms, ${Math.round((meta.bytes || 0) / 1024)} KB)` : ''}`);
+  if (hops.length) console.log(`Redirects: ${hops.length} hop(s), final URL ${finalUrl}`);
   console.log(`Title (${p.titleLength}): ${p.title}`);
   console.log(`Description (${p.metaDescription.length}): ${p.metaDescription || '(none)'}`);
   console.log(`H1: ${h1.join(' | ') || '(none)'}`);

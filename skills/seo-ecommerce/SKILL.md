@@ -1,6 +1,6 @@
 ---
 name: seo-ecommerce
-description: "Use for online store SEO: category and product pages, faceted navigation, variants, pagination, out-of-stock pages, or Shopify specifics."
+description: "Use for online store SEO at the template and catalog level: category and product pages, faceted navigation, variants, pagination, out-of-stock pages, or Shopify specifics."
 ---
 
 # Ecommerce SEO

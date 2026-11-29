@@ -1,13 +1,13 @@
 ---
 name: seo-audit
-description: "Use when the request is a site-wide SEO audit, a traffic-drop diagnosis, or a \"where do we start\" question that spans technical, content, links and AI visibility."
+description: "Use when the request is a site-wide SEO audit, a traffic-drop diagnosis outside a site move, or a \"where do we start\" question that spans technical, content, links and AI visibility."
 ---
 
 # SEO audit
 
 One report, ranked by business impact, with evidence attached. This skill runs the audit and points at the specialist skills for the fixes.
 
-Read `seo/context.md` first. If it does not exist, run `seo-foundation`. An audit without the money pages is a list of symptoms.
+Read `seo/context.md` first. If it does not exist, run `seo-foundation`. Without the money pages, the audit optimizes the loudest pages instead.
 
 ## Step 1: write the scope before you look
 
@@ -30,6 +30,8 @@ node scripts/crawl.mjs https://example.com --max 100 --out seo/crawl/example-202
 node scripts/internal-links.mjs seo/crawl/example-2026-11.json
 ```
 
+Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project.
+
 Then pull the data that needs an account:
 
 | Source | What to take | Why |
@@ -39,7 +41,7 @@ Then pull the data that needs an account:
 | Bing Webmaster | Index state, keywords, backlinks | Copilot and Bing answers |
 | CrUX or Search Console CWV | Field data by template | Real user speed |
 | Backlink tool | Referring domains, anchors, new and lost | Authority and risk |
-| AI answers | 10 to 20 buyer prompts per engine | Citation share |
+| AI answers | 20 to 50 buyer prompts per engine | Citation share |
 
 Label every fact with how you know it:
 

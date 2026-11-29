@@ -21,7 +21,7 @@ Google Business Profile is the storefront. Check every field in `references/gbp.
 - Photos: real exterior, interior, team, and work. Geotagging does nothing; the photo content does.
 - Products and services: with prices where possible.
 - Q&A: seed the questions customers actually ask, answer them.
-- Posts: update for offers, events, and news. They expire; cadence beats volume.
+- Posts: update for offers, events, and news. They can drop out of the profile; a monthly cadence beats a burst.
 
 Suspension risks: keyword-stuffed names, virtual offices, fake addresses, and multiple profiles for one location. Fix those before anything else.
 
