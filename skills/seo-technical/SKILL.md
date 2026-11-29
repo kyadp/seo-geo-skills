@@ -78,6 +78,8 @@ Do not canonicalize every page to the homepage. That removes the site from the i
 - Reference the sitemap in `robots.txt`.
 - Check for URLs that redirect, 404, or are noindex. Each one is noise.
 
+IndexNow pushes changed URLs to Bing, Yandex and other participating engines without waiting for a recrawl. It complements the sitemap; it does not replace it. Trigger it on publish and update, not on a cron that resubmits everything.
+
 ## Step 6: Core Web Vitals
 
 Use field data first (CrUX, Search Console), lab data only to diagnose. Thresholds at the 75th percentile:

@@ -68,6 +68,8 @@ Check `robots.txt` for the bots that matter. Blocking one does not block the oth
 | `PerplexityBot` | Perplexity index |
 | `Bingbot` | Bing and Copilot |
 
+Bing freshness matters twice here: Copilot reads the Bing index, and Bing Webmaster Tools supports IndexNow for near-instant updates. A page that is stale in Bing is stale in Copilot.
+
 If the business wants AI citations, do not block the search bots. Blocking a training bot is a licensing decision, not an SEO one. Say which is which.
 
 ## Step 4: make pages extractable
