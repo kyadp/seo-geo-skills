@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Mirrors skills/ into plugin/skills/ for the Claude plugin directory.
 // The directory rejects scripts, so the submitted plugin folder must contain
-// only Markdown, JSON and images. Run with --check to detect drift.
+// only Markdown and JSON. Run with --check to detect drift.
 
 import fs from 'node:fs';
 import path from 'node:path';

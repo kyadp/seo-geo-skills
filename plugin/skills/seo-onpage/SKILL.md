@@ -1,6 +1,6 @@
 ---
 name: seo-onpage
-description: "Use when improving one page or template: title, meta description, headings, content structure, contextual links, images or click-through rate."
+description: "Use when improving one page or template's presentation: title, meta description, headings, contextual links, images or click-through rate. Not for rewriting the body copy."
 ---
 
 # On-page SEO
@@ -13,7 +13,7 @@ Run the mechanical check first:
 node scripts/audit-page.mjs https://example.com/page
 ```
 
-Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project.
+Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. No `scripts/` folder, as in a plugin install? Do the same checks by hand on a sample: request each URL, record the status and response headers, and read the HTML head, links and JSON-LD.
 
 ## Step 1: name the query and the intent
 

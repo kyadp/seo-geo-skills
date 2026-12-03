@@ -1,6 +1,6 @@
 ---
 name: seo-technical
-description: "Use when pages are not indexed, Googlebot sees different content, canonical or robots rules are in doubt, Core Web Vitals fail, or a site needs a crawl and index health check."
+description: "Use when pages are not indexed, Googlebot sees different content, canonical or robots rules are in doubt, Core Web Vitals fail, or a site needs a crawl and index health check. For store facets and variants, use the ecommerce skill."
 ---
 
 # Technical SEO
@@ -15,7 +15,7 @@ node scripts/internal-links.mjs seo/crawl/example.json
 node scripts/audit-page.mjs https://example.com/key-page
 ```
 
-Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project.
+Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. No `scripts/` folder, as in a plugin install? Do the same checks by hand on a sample: request each URL, record the status and response headers, and read the HTML head, links and JSON-LD.
 
 ## Step 1: crawl and discovery
 

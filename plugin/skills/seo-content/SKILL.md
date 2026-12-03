@@ -1,11 +1,11 @@
 ---
 name: seo-content
-description: "Use when planning, briefing, drafting, refreshing or editing SEO content, or when a single page is thin, cannibalizes another, or needs first-hand proof."
+description: "Use when planning, briefing, drafting, refreshing, merging or pruning SEO content, or when a single page is thin, cannibalizes another, or needs first-hand proof in the body copy."
 ---
 
 # SEO content
 
-Content that earns a ranking and a citation, not content that fills a template. Works for new pages, refreshes, merges, and pruning.
+Content that earns a ranking and a citation, not content that fills a template. Works for new pages, refreshes, merges, and pruning. Versus and alternatives pages follow the structure in `seo-competitors`; this skill supplies the writing standard.
 
 ## Step 1: decide the job
 

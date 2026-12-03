@@ -1,6 +1,6 @@
 ---
 name: seo-ecommerce
-description: "Use for online store SEO at the template and catalog level: category and product pages, faceted navigation, variants, pagination, out-of-stock pages, or Shopify specifics."
+description: "Use for online store SEO at the template and catalog level: category and product pages, faceted navigation and filter URLs, variants, pagination, out-of-stock pages, feeds, or Shopify specifics."
 ---
 
 # Ecommerce SEO
@@ -20,13 +20,13 @@ Most store SEO problems are duplication and crawl control, not content. Fix the 
 | Internal search | `/search?q=` | Never index |
 | Cart, account | `/cart`, `/account` | Never index |
 
-Crawl a sample of each with `scripts/crawl.mjs`. Run it from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. Check what is indexable, what canonicalizes where, and how many URLs each facet creates.
+Crawl a sample of each with `scripts/crawl.mjs`. Run it from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. No `scripts/` folder, as in a plugin install? Do the same checks by hand on a sample: request each URL, record the status and response headers, and read the HTML head, links and JSON-LD. Check what is indexable, what canonicalizes where, and how many URLs each facet creates.
 
 ## Step 2: category pages
 
 The category page is the ranking page for most commercial queries.
 
-- Unique H1 and 150 to 400 words of useful copy. Put the buying guidance above the grid; put the long explanation below it.
+- Unique H1 and enough copy to help someone choose; 150 to 400 words is a common starting range, not a Google threshold. Put the buying guidance above the grid; put the long explanation below it.
 - Links to subcategories, related categories, and top products.
 - Filters must be crawlable `<a href>` links if you want them indexed. Buttons and JavaScript-only filters are invisible.
 - Sort and view parameters: canonical to the clean category, or block them.
@@ -41,7 +41,8 @@ Do not stuff a paragraph of keywords under the grid and call it content. Answer 
 - Real reviews, including the bad ones. Mark them up only if visible.
 - Stock status, shipping time, returns.
 - Images: multiple angles, zoom, alt text.
-- `Product` and `Offer` schema with price, currency, availability, and identifiers.
+- `Product` and `Offer` schema with price, currency, availability, and identifiers. Variants go in a `ProductGroup`.
+- Return and shipping terms on the page. Store-wide policies can be marked up once on the homepage `Organization`; see `seo-schema`.
 - Internal links to the category, related products, and the buying guide.
 
 Manufacturer descriptions duplicated across every retailer are the default failure. Rewrite what matters and add what only you know.
@@ -50,10 +51,12 @@ Manufacturer descriptions duplicated across every retailer are the default failu
 
 | Variant type | Default |
 |---|---|
-| Size, colour with no search demand | One product page, canonical to the parent |
+| Size, color with no search demand | One product page, canonical to the parent |
 | Variant with its own demand (capacity, model, edition) | Its own URL and content |
 | Variant that is out of stock | Keep the parent page, mark availability |
 | `/products/x?variant=123` | Canonical to the clean product URL |
+
+Whatever the URL rule, describe the variants with `ProductGroup` and `hasVariant` so Google can tie them together (see the `seo-schema` appendix).
 
 Check Search Console for variant URLs getting impressions. If they do, the variant may deserve a page. If they do not, consolidate.
 
@@ -138,6 +141,6 @@ A feed that disagrees with the page gets disapproved and erodes trust in the Mer
 ## Files
 
 - `scripts/crawl.mjs`, to sample the URL space.
-- `skills/seo-schema/SKILL.md`, for Product and Offer (appendix).
+- `seo-schema`, for Product and Offer (appendix).
 
-Last reviewed: 2026-11.
+Last reviewed: 2026-12.

@@ -185,6 +185,6 @@ Manual check: fetch each URL and inspect its `<link rel="alternate" hreflang="..
 
 ## Files
 
-- `skills/seo-technical/SKILL.md`, for canonical interactions.
+- `seo-technical`, for canonical interactions.
 
 Last reviewed: 2026-11.

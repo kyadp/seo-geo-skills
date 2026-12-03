@@ -1,6 +1,6 @@
 ---
 name: seo-local
-description: "Use for local SEO: Google Business Profile, service areas, NAP consistency, citations, reviews, or local landing pages."
+description: "Use for local SEO of a business with real locations or service areas: Google Business Profile, map pack, NAP consistency, citations, reviews, or one landing page per real location."
 ---
 
 # Local SEO
@@ -20,7 +20,7 @@ Google Business Profile is the storefront. Check every field in the appendix at 
 - Attributes: only true ones. Accessibility, payment, amenities.
 - Photos: real exterior, interior, team, and work. Geotagging does nothing; the photo content does.
 - Products and services: with prices where possible.
-- Q&A: seed the questions customers actually ask, answer them.
+- Q&A: Google has retired profile Q&A in favor of an AI "Ask" feature, and its API is gone. Put the answers customers need in the profile description, services, and the location page, where the AI can find them.
 - Posts: update for offers, events, and news. They can drop out of the profile; a monthly cadence beats a burst.
 
 Suspension risks: keyword-stuffed names, virtual offices, fake addresses, and multiple profiles for one location. Fix those before anything else.
@@ -61,7 +61,7 @@ One page per real location or service area, with unique substance:
 - Reviews from customers in that area.
 - Embedded map and local schema.
 
-A page that swaps the city name in a template is a doorway page. If you cannot write 300 words of genuinely local content, you do not need the page.
+A page that swaps the city name in a template is a doorway page. If you cannot write a few paragraphs of genuinely local content, you do not need the page. (There is no Google word count; the test is whether the page could be copied to another city.)
 
 Service-area businesses: one page per service area is fine when each area has distinct content. Ten thin pages for ten suburbs are not.
 
@@ -88,7 +88,7 @@ Do not add `aggregateRating` for your own reviews. See `seo-schema`.
 
 ## Step 7: measure
 
-- GBP: calls, direction requests, website clicks, discovery vs direct searches.
+- GBP Performance report: calls, direction requests, website clicks, and the search terms that showed the profile.
 - Local pack rank for the target city and service, checked from that location or with a rank tool.
 - "Near me" queries in Search Console, by page.
 - Reviews: count, average, response rate.
@@ -119,7 +119,7 @@ Rank tracking from your office tells you about your office, not the customer's c
 - Add `aggregateRating` for reviews shown on your own site.
 - Track local rank from one location and report it as universal.
 
-## Appendix: google Business Profile checklist
+## Appendix: Google Business Profile checklist
 
 Review the profile in the language of the market. One profile per real location, or one service-area business with real areas.
 
@@ -150,7 +150,7 @@ Review the profile in the language of the market. One profile per real location,
 
 - Products or services with names, descriptions, and prices where possible.
 - Posts for offers and events. Set an end date.
-- Q&A: seed real customer questions and answer them.
+- Answers to common questions in the description, services, and location page (profile Q&A is retired).
 - Booking or order link if the business supports it.
 
 #### Reviews
@@ -175,11 +175,10 @@ If suspended, fix the underlying cause first. Reinstatement requests that repeat
 
 | Metric | Where | What it means |
 |---|---|---|
-| Calls | GBP insights | Direct intent |
-| Direction requests | GBP insights | Store visits |
-| Website clicks | GBP insights | Traffic from maps |
-| Discovery searches | GBP insights | Category and need queries |
-| Direct searches | GBP insights | Brand demand |
+| Calls | GBP Performance | Direct intent |
+| Direction requests | GBP Performance | Store visits |
+| Website clicks | GBP Performance | Traffic from maps |
+| Search terms | GBP Performance | Which queries showed the profile; split brand and category yourself |
 | Local pack rank | Rank tool or manual check | Visibility by area |
 | Reviews | GBP | Trust and conversion |
 
@@ -187,6 +186,6 @@ Traffic from maps often converts better than organic search. Report it separatel
 
 ## Files
 
-- `skills/seo-schema/SKILL.md`, for the LocalBusiness properties.
+- `seo-schema`, for the LocalBusiness properties.
 
-Last reviewed: 2026-11.
+Last reviewed: 2026-12.

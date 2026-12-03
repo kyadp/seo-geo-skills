@@ -29,7 +29,7 @@ Guardrails, so growth is not fake:
 Before trusting a number:
 
 - **Search Console property**: domain property covers all subdomains and protocols. URL-prefix property covers one. Know which one you are reading.
-- **GA4**: conversions are marked, consent mode is configured, internal traffic is filtered, and bot filtering is on.
+- **GA4**: conversions are marked as key events (GA4's name for them since March 2024), consent mode is configured, internal traffic is filtered, and bot filtering is on.
 - **PostHog**: autocapture and custom events can double-count. Check which event backs each conversion.
 - **Bing Webmaster Tools**: verified, sitemap submitted.
 - **Duplicate tags**: one analytics tag per page. A tag manager and a hardcoded tag double-count.
@@ -45,7 +45,7 @@ Search Console is a filtered view, not a ledger.
 
 - Impressions are search results seen, not visits.
 - Average position is an average weighted by impressions, not your rank for one query.
-- Clicks and impressions come with a 2 to 3 day delay.
+- The standard report lags 2 to 3 days. The 24-hour view shows hourly, preliminary data a few hours old; use it to spot a break, not to report.
 - Low-volume queries are grouped under "(other)".
 - Low-volume data is thresholded or grouped; totals may not match across filters.
 - The 16-month window is the maximum; export before you lose history.
@@ -57,7 +57,7 @@ Full definitions are in the appendix at the end of this skill.
 
 Always split:
 
-- Brand vs non-brand.
+- Brand vs non-brand. Search Console's branded queries filter does this for eligible sites; its classification is AI-assisted and can miss queries, so spot-check it and keep your own regex for sites that do not qualify.
 - Country and language.
 - Device.
 - Page template or page group.
@@ -104,7 +104,7 @@ Keep the narrative to one page. Put exports in an appendix.
 Weekly, by page group:
 
 - Clicks and impressions vs the previous 4-week median.
-- Flag drops over 20% with a minimum volume, so small pages do not create noise.
+- Flag drops over 20% with a minimum volume, so small pages do not create noise. Tune both numbers to the site's normal week-to-week swing.
 - Indexed count and new "not indexed" reasons.
 - 5xx and 404 spikes.
 - Core Web Vitals status changes.
@@ -164,12 +164,12 @@ Definitions and traps. Use these when a report disagrees with someone else's rep
 
 Other traps:
 
-- Data is delayed 2 to 3 days.
+- The standard report is delayed 2 to 3 days; the 24-hour view is hourly and preliminary.
 - Low-volume queries are grouped as "(other)".
 - Low-volume data is thresholded or grouped; totals may not add up across filters.
 - The 16-month window is a rolling maximum.
 - Domain property and URL-prefix property can report different totals.
-- Brand and non-brand are not labeled. Build a regex and document it.
+- The branded queries filter is AI-assisted and only for eligible sites. Check what it misses; where it is absent, build a regex and document it.
 - Search Console does not include AI Overview click data as a separate dimension.
 
 #### Bing Webmaster Tools
@@ -186,7 +186,7 @@ Other traps:
 | Sessions | Visits, restarted after 30 minutes of inactivity | One user can create many |
 | Users | Distinct devices or identities | Not people |
 | Engaged session | 10s+, a conversion, or 2+ page views | Default definition; change it if it misleads |
-| Conversions | Events marked as conversions | Consent and ad blockers suppress data |
+| Key events | Events marked as key events (called conversions before March 2024) | Consent and ad blockers suppress data |
 | Organic search | Session source = google, bing, etc. | Direct traffic can include stripped referrers, including AI chats |
 | Landing page | First page of the session | Not the page that converted |
 
@@ -232,4 +232,4 @@ When two sources disagree, write down the definition each one uses. The disagree
 
 - `seo/context.md`, for business outcomes and baseline.
 
-Last reviewed: 2026-11.
+Last reviewed: 2026-12.

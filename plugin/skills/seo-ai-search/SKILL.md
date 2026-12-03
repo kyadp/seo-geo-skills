@@ -1,6 +1,6 @@
 ---
 name: seo-ai-search
-description: "Use when the goal is visibility in AI answers and citations (AI Overviews, ChatGPT, Perplexity, Copilot, Gemini), or when auditing AI crawler access, llms.txt or citation share."
+description: "Use when the goal is visibility in AI answers and citations (AI Overviews, AI Mode, ChatGPT, Perplexity, Copilot, Gemini), when auditing AI crawler access or llms.txt, or when measuring citation share."
 ---
 
 # AI search visibility (GEO)
@@ -62,7 +62,7 @@ Check `robots.txt` for the bots that matter. Blocking one does not block the oth
 | `Google-Extended` | Gemini training and grounding, not Search |
 | `OAI-SearchBot` | ChatGPT search index |
 | `GPTBot` | OpenAI model training |
-| `ChatGPT-User` | User-triggered fetch |
+| `ChatGPT-User` | User-triggered fetch; OpenAI says robots.txt may not apply |
 | `ClaudeBot` | Anthropic training |
 | `Claude-SearchBot` | Anthropic search |
 | `PerplexityBot` | Perplexity index |
@@ -73,6 +73,21 @@ Bing freshness matters twice here: Copilot reads the Bing index, and Bing Webmas
 Read `robots.txt` directly and check the named groups. `crawl.mjs` only honors `User-agent: *` for its own crawl; it does not evaluate per-bot rules.
 
 If the business wants AI citations, do not block the search bots. Blocking a training bot is a licensing decision, not an SEO one. Say which is which.
+
+User-triggered fetchers (`ChatGPT-User`, `Perplexity-User`, `Google-Agent`) fetch a page because a person asked. Google and Perplexity say these generally ignore robots.txt, and OpenAI says robots.txt may not apply. Anthropic says its bots honor robots.txt. To keep a page from these fetchers, use authentication or server-side rules, not robots.txt.
+
+### Google's own controls
+
+AI Overviews and AI Mode are served from the Googlebot index, so `Google-Extended` does not control them. These do:
+
+| Control | Where | Effect |
+|---|---|---|
+| Search generative AI setting | Search Console settings | Excludes the site's links and content from AI Overviews and AI Mode. Not a ranking signal, not a training control |
+| `nosnippet`, `max-snippet` | Meta robots or `X-Robots-Tag` | Limits the text Google can use as direct input for AI features, and the classic snippet with it |
+| `data-nosnippet` | HTML attribute | Keeps one part of the page out of snippets and AI features |
+| `noindex` | Meta robots or header | Removes the page from Search, AI features included |
+
+Every one of these also shrinks the ordinary result. Say that before anyone turns them on.
 
 ## Step 4: make pages extractable
 
@@ -113,14 +128,26 @@ Do not buy mentions or fabricate reviews. Engines and people both notice.
 
 ## Step 7: llms.txt, honestly
 
-`llms.txt` is a proposed file that lists key pages for language models. No major search engine has committed to using it for citations.
+`llms.txt` is a proposed file that lists key pages for language models. Google's AI optimization guide says Google Search does not use it, and that it neither helps nor harms visibility. No other major engine has committed to using it for citations.
 
 - Add it if you want a clean machine-readable index. It costs little.
 - Do not expect it to improve rankings or citations by itself.
 - Do not remove valuable content from the HTML and put it only in `llms.txt`.
 - Keep `robots.txt` as the access control. `llms.txt` is not one.
 
-## Step 8: fix the page, then re-measure
+## Step 8: make key pages usable by agents
+
+Assistants now act for people, not only cite pages: `Google-Agent` fetches and navigates on a user's request. An agent reads the page the way a screen reader does, so the checks are the accessibility checks you should already pass. This is inferred from how these agents work; no engine documents a ranking or citation effect.
+
+- Actions are real `<button>` and `<a href>` elements with text names, not clickable `div`s.
+- Form fields have visible labels; errors say what to fix.
+- Prices, plans, stock and hours are text in the HTML, not only in images or after a click.
+- The layout does not shift while the page loads, so a click lands where it was aimed.
+- Key flows (pricing, booking, sign-up) work without a pop-up blocking the content.
+
+Test one flow by hand with the keyboard only. If you cannot finish it, an agent probably cannot either.
+
+## Step 9: fix the page, then re-measure
 
 For each prompt where a competitor is cited and you are not:
 
@@ -155,9 +182,9 @@ Some prompts will never cite you because the engine prefers forums or a dominant
 - Treat one viral answer as a strategy.
 - Copy a competitor's page and expect the same citation.
 
-## Appendix: aI search engines and crawlers
+## Appendix: AI search engines and crawlers
 
-Reviewed 2026-11. Bot names and policies change. Verify against the provider's own documentation before making an access decision.
+Reviewed 2026-12. Bot names and policies change. Verify against the provider's own documentation before making an access decision.
 
 #### Crawler tokens
 
@@ -168,12 +195,14 @@ Reviewed 2026-11. Bot names and policies change. Verify against the provider's o
 | `Bingbot` | Microsoft | Bing index, Copilot retrieval | Removes the page from Bing and Copilot |
 | `OAI-SearchBot` | OpenAI | ChatGPT search index | Removes the page from ChatGPT search results |
 | `GPTBot` | OpenAI | Model training | Does not remove the page from ChatGPT search |
-| `ChatGPT-User` | OpenAI | User-triggered page fetch | Blocks live fetches when a user asks |
+| `ChatGPT-User` | OpenAI | User-triggered page fetch | OpenAI: robots.txt rules may not apply |
 | `ClaudeBot` | Anthropic | Model training | Training only |
 | `Claude-SearchBot` | Anthropic | Search index | Removes the page from Claude search |
-| `Claude-User` | Anthropic | User-triggered fetch | Blocks live fetches |
+| `Claude-User` | Anthropic | User-triggered fetch | Blocks live fetches; Anthropic says its bots honor robots.txt |
 | `PerplexityBot` | Perplexity | Search index | Removes the page from Perplexity results |
-| `Perplexity-User` | Perplexity | User-triggered fetch | Blocks live fetches |
+| `Perplexity-User` | Perplexity | User-triggered fetch | Generally ignores robots.txt |
+| `Google-Agent` | Google | Agents acting on a user's request | Generally ignores robots.txt |
+| `Google-GeminiNotebook` | Google | Fetches URLs a user adds as sources (replaces `Google-NotebookLM`) | Generally ignores robots.txt |
 | `Applebot` | Apple | Siri, Spotlight, Safari suggestions | Removes Apple surfaces |
 | `Applebot-Extended` | Apple | Apple Intelligence model training | Training only; does not remove Apple search surfaces |
 | `CCBot` | Common Crawl | Open crawl corpus | Removes the page from Common Crawl derivatives |
@@ -184,7 +213,7 @@ The common mistake: blocking a training bot and assuming it removes the site fro
 
 | Surface | Retrieval source | Notes |
 |---|---|---|
-| Google AI Overviews | Google index | Uses Googlebot. No separate opt-out for the overview itself |
+| Google AI Overviews | Google index | Uses Googlebot. Opt out with the Search Console generative AI setting or snippet controls |
 | Google AI Mode | Google index | Same crawl, conversational UI |
 | ChatGPT search | `OAI-SearchBot` index plus live fetch | Cites sources with links |
 | Perplexity | `PerplexityBot` index plus live fetch | Heavy citation, follows fresh pages |
@@ -224,14 +253,14 @@ Blocking `Google-Extended` does not remove a site from AI Overviews. Blocking `G
 #### llms.txt
 
 - A proposed markdown file at `/llms.txt` listing key pages and descriptions.
-- No major search engine has committed to using it for citations.
+- Google says Google Search does not use it. No other major engine has committed to using it for citations.
 - Useful as a clean index for agents and crawlers that choose to read it.
 - Not an access control. `robots.txt` is.
 - Not a substitute for crawlable HTML.
 
 ## Files
 
-- `skills/seo-content/SKILL.md`, for the writing standard.
-- `skills/seo-technical/SKILL.md`, when access or rendering is the blocker.
+- `seo-content`, for the writing standard.
+- `seo-technical`, when access or rendering is the blocker.
 
-Last reviewed: 2026-11.
+Last reviewed: 2026-12.
