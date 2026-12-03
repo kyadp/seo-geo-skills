@@ -146,7 +146,7 @@ blocks.forEach((raw, blockIndex) => {
         if (!q.name) add('error', label, `mainEntity[${i}] has no question name`);
         if (!q.acceptedAnswer?.text) add('error', label, `mainEntity[${i}] has no acceptedAnswer.text`);
       });
-      add('info', label, 'FAQ rich results have been limited to government and health sites since August 2023');
+      add('info', label, 'FAQ rich results were retired for all sites on May 7, 2026; the markup is still valid schema');
     }
 
     if (type === 'HowTo') {

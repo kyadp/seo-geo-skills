@@ -56,12 +56,13 @@
       "Write a brief for a page targeting how to migrate from HubSpot.",
       "This post gets no traffic after a year. Refresh or delete it?",
       "Our two pricing blog posts compete with each other. Merge them.",
-      "Draft a comparison article that includes our first-hand testing.",
+      "Draft a buyer guide for choosing payroll software, with our own test results.",
       "The article reads like AI slop. Edit it so it sounds human."
     ],
     "should_not_trigger": [
       "Fix the title tag length on this page.",
-      "Why is our sitemap missing pages?"
+      "Why is our sitemap missing pages?",
+      "Build a versus page for us against the market leader, with a verdict."
     ]
   },
   "seo-schema": {

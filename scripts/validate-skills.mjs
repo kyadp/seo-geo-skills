@@ -112,6 +112,10 @@ for (const name of dirs) {
   for (const ref of refs) {
     if (!fs.existsSync(ref)) fail(name, `referenced file does not exist: ${path.relative(root, ref)}`);
   }
+  // Skills point at each other by name, so the link also works in an installed plugin.
+  for (const m of text.matchAll(/`(seo-[a-z0-9-]+)`/g)) {
+    if (!dirs.includes(m[1])) fail(name, `referenced skill does not exist: ${m[1]}`);
+  }
 
   const entry = evals[name];
   if (!entry) {

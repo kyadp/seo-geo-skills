@@ -20,7 +20,7 @@ Save these, with dates:
 - Indexed page count by section.
 - Internal link graph. `scripts/internal-links.mjs`.
 
-The scripts live in the `kyadp/seo-geo-skills` repo; clone it or copy `scripts/` into the project.
+The scripts live in the `kyadp/seo-geo-skills` repo; clone it or copy `scripts/` into the project. No `scripts/` folder, as in a plugin install? Do the same checks by hand on a sample: request each URL, record the status and response headers, and read the HTML head, links and JSON-LD.
 
 Without a baseline, nobody can tell whether the migration worked. "Traffic came back eventually" is not evidence.
 
@@ -63,10 +63,11 @@ The full list is in the appendix at the end of this skill.
 1. Deploy the new site.
 2. Enable redirects and verify the chain on the sample: one 301 to the final 200.
 3. Confirm the new URLs return 200 and the old ones return one 301 to the final URL.
-4. Submit the new sitemap in Search Console and Bing.
-5. Request indexing for the top 20 URLs.
-6. Check `robots.txt` and the `noindex` headers on production.
-7. Watch server logs for 5xx and redirect loops.
+4. Domain moves only: run the Change of Address tool in Search Console on the old property, after the 301s are live. Bing Webmaster Tools has its own Site Move tool.
+5. Submit the new sitemap in Search Console and Bing.
+6. Request indexing for the top 20 URLs.
+7. Check `robots.txt` and the `noindex` headers on production.
+8. Watch server logs for 5xx and redirect loops.
 
 Do not change content, URLs, and design all in one release if you can avoid it. If you must, document the date and the changes so a drop can be attributed.
 
@@ -163,7 +164,7 @@ Copy this into the migration doc and tick items with a date and an owner.
 - [ ] Sitemap regenerated with new URLs only
 - [ ] `robots.txt` reviewed
 - [ ] Analytics property ready
-- [ ] Search Console and Bing verification ready
+- [ ] Search Console and Bing verification ready, for both the old and the new domain
 - [ ] DNS TTL lowered
 - [ ] Top 20 redirects tested on staging
 - [ ] 404 page ready
@@ -175,6 +176,7 @@ Copy this into the migration doc and tick items with a date and an owner.
 - [ ] Redirect sample passes: one 301 hop, 200 at the end
 - [ ] No `noindex` in production meta or headers
 - [ ] `robots.txt` allows crawling
+- [ ] Change of Address filed in Search Console (domain moves), Site Move in Bing
 - [ ] Sitemap submitted in Search Console
 - [ ] Sitemap submitted in Bing
 - [ ] Top 20 URLs requested for indexing
@@ -222,6 +224,6 @@ Copy this into the migration doc and tick items with a date and an owner.
 
 ## Files
 
-- `skills/seo-technical/SKILL.md`, for crawl and index mechanics.
+- `seo-technical`, for crawl and index mechanics.
 
-Last reviewed: 2026-11.
+Last reviewed: 2026-12.

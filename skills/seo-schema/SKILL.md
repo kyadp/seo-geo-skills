@@ -14,7 +14,7 @@ node scripts/validate-jsonld.mjs https://example.com/page
 node scripts/validate-jsonld.mjs https://example.com/page --out seo/schema/page.json
 ```
 
-Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project.
+Run these from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. No `scripts/` folder, as in a plugin install? Do the same checks by hand on a sample: request each URL, record the status and response headers, and read the HTML head, links and JSON-LD.
 
 Record what exists per template: types, required properties, invalid JSON, duplicate entities. Then check Search Console, Enhancements, for the types Google already reports.
 
@@ -24,18 +24,21 @@ Record what exists per template: types, required properties, invalid JSON, dupli
 |---|---|
 | Article, blog post, guide | `Article` or `BlogPosting`, `BreadcrumbList` |
 | Product page | `Product`, `Offer`, `BreadcrumbList` |
+| Product with variants | `ProductGroup` with `hasVariant`, `variesBy`, `productGroupID` |
 | Category page | `CollectionPage`, `BreadcrumbList`, `ItemList` |
-| Homepage | `Organization`, `WebSite` |
+| Homepage | `Organization` (an online store can use `OnlineStore`), `WebSite` |
 | Local business page | `LocalBusiness` subtype, `BreadcrumbList` |
 | Event | `Event`, `BreadcrumbList` |
 | Recipe | `Recipe`, `BreadcrumbList` |
 | Video page | `VideoObject`, `BreadcrumbList` |
-| FAQ section | `FAQPage`, only if the questions are visible |
+| FAQ section | `FAQPage` is valid but earns no Google rich result; only if the questions are visible |
 | Course, job, software | `Course`, `JobPosting`, `SoftwareApplication` |
 
 Do not mark up a type the page does not show. A `Product` on a landing page with no price, review, or purchasable item is noise.
 
 Product has two levels. A product snippet needs `name` plus one of `offers`, `review` or `aggregateRating`. A merchant listing additionally needs `image` and `priceCurrency`.
+
+Stores have two more jobs, covered in the appendix: variants (`ProductGroup`) and store-wide return and shipping policies (`hasMerchantReturnPolicy`, `hasShippingService` on `Organization`).
 
 ## Step 3: one entity graph per page
 
@@ -88,7 +91,7 @@ Common failures:
 ## Step 5: policy traps
 
 - **Self-serving reviews.** Reviews about your own business, placed on your own site, are not shown as review snippets. Do not add `aggregateRating` to `Organization` or `LocalBusiness`.
-- **FAQ rich results.** Since August 2023, FAQ rich results are limited to authoritative government and health sites. `FAQPage` markup is still valid; do not promise a rich result.
+- **FAQ rich results.** Retired for all sites on May 7, 2026, after three years limited to government and health sites. `FAQPage` markup is still valid schema. Do not add it for a Google result, do not promise one, and do not tear out existing markup just because the result is gone. For real user questions with several answers, `QAPage` is the type.
 - **HowTo rich results.** Retired in September 2023. The markup is valid schema, but it will not produce a how-to result.
 - **Sitelinks search box.** The `SearchAction` sitelinks search box was retired in late 2024. Do not add it for that purpose.
 - **Hidden content.** Markup for content not visible to users violates Google's structured data policies.
@@ -124,7 +127,7 @@ Passing a validator means the markup parses. It does not mean Google will show a
 - URLs are absolute.
 - Breadcrumb markup matches the visible breadcrumb.
 - No self-serving review markup.
-- No promise of FAQ or HowTo rich results.
+- No promise of FAQ or HowTo rich results; both are retired.
 
 ## Don't
 
@@ -183,6 +186,34 @@ Required means Google documents it as needed for the feature. Recommended means 
 Product snippets need `name` plus one of `offers`, `review` or `aggregateRating`. Merchant listings additionally require `image` and `priceCurrency`.
 
 Do not add `aggregateRating` to `Organization` or `LocalBusiness`. Google does not show self-serving reviews.
+
+#### ProductGroup (variants)
+
+One `ProductGroup` per parent product, with each variant as a `Product` in `hasVariant`.
+
+| Property | Status | Notes |
+|---|---|---|
+| `productGroupID` | Required | The parent ID, same as in the feed |
+| `variesBy` | Recommended | e.g. `https://schema.org/size`, `https://schema.org/color` |
+| `hasVariant` | Required | Array of `Product`, each with its own `sku`, `offers` and variant values |
+| Variant `isVariantOf` | Optional | Points back to the group when variants live on separate URLs |
+
+Use it whether variants share one URL or each has its own. The canonical rules in `seo-ecommerce` still decide which URLs are indexed.
+
+#### Return and shipping policies
+
+Store-wide policies go on the homepage `Organization` (or `OnlineStore`), not on every product.
+
+| Property | Where | Status | Notes |
+|---|---|---|---|
+| `hasMerchantReturnPolicy` | `Organization` | Recommended | A `MerchantReturnPolicy` |
+| `applicableCountry` | Return policy | Required | ISO 3166-1 codes |
+| `returnPolicyCategory` or `merchantReturnLink` | Return policy | Required | One of the two |
+| `hasShippingService` | `Organization` | Recommended | A `ShippingService` |
+| `shippingConditions` | Shipping service | Required | Destination, cost, and when it applies |
+| `handlingTime`, `fulfillmentType` | Shipping service | Recommended | |
+
+A product-level `hasMerchantReturnPolicy` or `shippingDetails` on an `Offer` overrides the store-wide value. Policies set in Merchant Center or Search Console take precedence over markup.
 
 #### BreadcrumbList
 
@@ -270,14 +301,14 @@ Use the most specific subtype: `Dentist`, `Restaurant`, `Store`, `LegalService`,
 | `mainEntity.name` | Required | The question text |
 | `mainEntity.acceptedAnswer.text` | Required | The answer text |
 
-Only mark up questions visible on the page. Rich results have been limited to government and health sites since August 2023.
+Only mark up questions visible on the page. Google retired FAQ rich results for all sites on May 7, 2026.
 
 #### Types with retired or limited results
 
 | Type | Status |
 |---|---|
 | `HowTo` | Rich result retired September 2023. Markup still valid |
-| `FAQPage` | Rich result limited since August 2023 |
+| `FAQPage` | Rich result retired May 7, 2026. Markup still valid |
 | `SearchAction` sitelinks search box | Retired late 2024 |
 
 Keep the markup only if another consumer (an AI agent, a data partner) uses it. Do not promise a search result.
@@ -286,4 +317,4 @@ Keep the markup only if another consumer (an AI agent, a data partner) uses it. 
 
 - `scripts/validate-jsonld.mjs`.
 
-Last reviewed: 2026-11.
+Last reviewed: 2026-12.

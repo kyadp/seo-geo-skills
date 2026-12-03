@@ -1,6 +1,6 @@
 ---
 name: seo-programmatic
-description: "Use when planning or debugging pages generated from templates and data, or when a large page set risks thin content and index bloat."
+description: "Use when planning or debugging hundreds or thousands of pages generated from templates and a dataset, or when a large page set risks thin content and index bloat."
 ---
 
 # Programmatic SEO
@@ -79,7 +79,7 @@ Use `noindex` rather than `robots.txt` for pages you want removed from the index
 4. Sample rankings and engagement by page group.
 5. Only then scale.
 
-Kill criteria, agreed before launch:
+Kill criteria, agreed before launch. The numbers below are starting values to adjust for the site, not Google thresholds:
 
 - Under 10% indexed after 6 weeks.
 - No impressions for the target queries after 8 weeks.
@@ -96,7 +96,7 @@ If a kill criterion hits, fix the data or the template. Adding more pages to a f
 - Do not link every page to every other page. That flattens importance.
 - Add the set to navigation only if it is a primary journey.
 
-Check with `scripts/internal-links.mjs` after a crawl. Run it from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. Orphans and depth spikes show up fast.
+Check with `scripts/internal-links.mjs` after a crawl. Run it from a checkout of `kyadp/seo-geo-skills`, or copy `scripts/` into the project. No `scripts/` folder, as in a plugin install? Do the same checks by hand on a sample: request each URL, record the status and response headers, and read the HTML head, links and JSON-LD. Orphans and depth spikes show up fast.
 
 ## Step 8: monitor
 
@@ -136,6 +136,6 @@ Report by template, not by individual page. One broken template is one fix.
 ## Files
 
 - `scripts/crawl.mjs`, `scripts/internal-links.mjs`.
-- `skills/seo-content/SKILL.md`, for the writing standard.
+- `seo-content`, for the writing standard.
 
 Last reviewed: 2026-11.

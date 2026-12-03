@@ -119,7 +119,7 @@ Keep a dated log.
 ## Files
 
 - `seo/context.md`, for money queries and the competitor list.
-- `skills/seo-onpage/SKILL.md`, for the page-level rewrite.
-- `skills/seo-ai-search/SKILL.md`, for citation comparisons.
+- `seo-onpage`, for the page-level rewrite.
+- `seo-ai-search`, for citation comparisons.
 
 Last reviewed: 2026-11.
